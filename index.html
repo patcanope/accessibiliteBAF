@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kit Numérique — Inclure les publics à besoins particuliers à la ferme</title>
+  <meta name="description" content="Kit numérique d'accompagnement des stagiaires agriculteurs Bienvenue à la ferme : tuteur IA maïeutique (FALC & CUA), documents cadres et check-list d'accessibilité." />
+
+  <!-- Polices haute lisibilité : Atkinson Hyperlegible & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              900: '#133124',
+              800: '#1B4332',
+              700: '#2D6A4F',
+              600: '#40916C',
+              100: '#E6F2EC',
+              50: '#F2F8F5',
+            },
+            wheat: {
+              700: '#92400E',
+              600: '#B45309',
+              500: '#D97706',
+              100: '#FEF3C7',
+              50: '#FFFBEB',
+            },
+            cream: '#FAF9F5',
+            ink: '#18221D',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            accessible: ['"Atkinson Hyperlegible"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Variables et états d'accessibilité dynamique */
+    :root {
+      --base-font-size: 16px;
+      --base-line-height: 1.6;
+      --base-letter-spacing: 0em;
+      --card-padding-scale: 1;
+    }
+
+    html {
+      font-size: var(--base-font-size);
+    }
+
+    body {
+      background-color: #FAF9F5;
+      color: #18221D;
+      line-height: var(--base-line-height);
+      letter-spacing: var(--base-letter-spacing);
+      transition: all 0.25s ease;
+    }
+
+    /* Mode Lecture Facilitée (Confort DYS / FALC) */
+    html.easy-read-mode {
+      --base-font-size: 19px;
+      --base-line-height: 1.85;
+      --base-letter-spacing: 0.035em;
+    }
+
+    html.easy-read-mode body,
+    html.easy-read-mode p,
+    html.easy-read-mode li,
+    html.easy-read-mode label,
+    html.easy-read-mode select,
+    html.easy-read-mode input,
+    html.easy-read-mode textarea,
+    html.easy-read-mode pre {
+      font-family: 'Atkinson Hyperlegible', system-ui, sans-serif !important;
+      line-height: 1.85 !important;
+      letter-spacing: 0.035em !important;
+      word-spacing: 0.12em !important;
+    }
+
+    html.easy-read-mode .easy-card {
+      padding: 1.75rem !important;
+      border-width: 2px !important;
+    }
+
+    /* Focus clavier très visible pour accessibilité WCAG AAA */
+    *:focus-visible {
+      outline: 3px solid #D97706 !important;
+      outline-offset: 3px !important;
+      border-radius: 6px;
+    }
+
+    /* Barre de défilement sobre pour le bloc prompt */
+    .prompt-scroll::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    .prompt-scroll::-webkit-scrollbar-track {
+      background: #E6F2EC;
+      border-radius: 8px;
+    }
+    .prompt-scroll::-webkit-scrollbar-thumb {
+      background: #2D6A4F;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-wheat-100 selection:text-forest-900">
+
+  <!-- Lien d'évitement pour navigation clavier / lecteurs d'écran -->
+  <a href="#contenu-principal" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-wheat-600 focus:text-white focus:px-4 focus:py-3 focus:rounded-xl focus:font-bold focus:shadow-lg">
+    Aller directement au contenu principal
+  </a>
+
+  <!-- Barre supérieure d'accessibilité & navigation rapide -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b-2 border-forest-800/15 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Identité formation -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-forest-800 text-wheat-100 flex items-center justify-center shadow-sm shrink-0" aria-hidden="true">
+          <!-- Icône feuille / ferme -->
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+        </div>
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-wheat-700 bg-wheat-100 px-2 py-0.5 rounded-md">
+            Bienvenue à la ferme • Kit Stagiaire
+          </span>
+          <p class="text-sm sm:text-base font-extrabold text-forest-900 leading-tight">
+            Accueil inclusif &amp; supports accessibles
+          </p>
+        </div>
+      </div>
+
+      <!-- Bouton Mode Lecture Facilitée (Confort DYS / FALC) -->
+      <button
+        id="toggleEasyRead"
+        type="button"
+        aria-pressed="false"
+        class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border-2 border-forest-800 bg-forest-50 hover:bg-forest-100 text-forest-900 font-bold text-sm transition cursor-pointer shadow-xs"
+      >
+        <svg class="w-5 h-5 text-forest-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+        </svg>
+        <span id="easyReadLabel">Mode Lecture Facilitée (DYS / FALC)</span>
+        <span id="easyReadBadge" class="text-xs font-extrabold uppercase px-2 py-0.5 rounded-md bg-white border border-forest-700/30 text-forest-800">
+          Inactif
+        </span>
+      </button>
+    </div>
+
+    <!-- Navigation rapide ancrée -->
+    <nav aria-label="Navigation des rubriques du kit" class="bg-forest-800 text-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 overflow-x-auto">
+        <ul class="flex items-center gap-1 sm:gap-2 py-2 text-sm font-semibold whitespace-nowrap">
+          <li>
+            <a href="#parcours" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg hover:bg-forest-700 transition">
+              <span class="w-5 h-5 rounded-full bg-wheat-500 text-forest-900 font-extrabold text-xs inline-flex items-center justify-center">1</span>
+              Parcours (10h)
+            </a>
+          </li>
+          <li>
+            <a href="#tuteur-ia" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg hover:bg-forest-700 transition">
+              <span class="w-5 h-5 rounded-full bg-wheat-500 text-forest-900 font-extrabold text-xs inline-flex items-center justify-center">2</span>
+              Tuteur IA (FALC &amp; CUA)
+            </a>
+          </li>
+          <li>
+            <a href="#documents" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg hover:bg-forest-700 transition">
+              <span class="w-5 h-5 rounded-full bg-wheat-500 text-forest-900 font-extrabold text-xs inline-flex items-center justify-center">3</span>
+              Documents cadres
+            </a>
+          </li>
+          <li>
+            <a href="#checklist" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg hover:bg-forest-700 transition">
+              <span class="w-5 h-5 rounded-full bg-wheat-500 text-forest-900 font-extrabold text-xs inline-flex items-center justify-center">4</span>
+              Check-list express
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Bandeau d'introduction (Hero) -->
+  <section class="bg-gradient-to-br from-forest-900 via-forest-800 to-forest-700 text-white py-10 sm:py-14 px-4 sm:px-6 border-b-4 border-wheat-500">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-8 space-y-4">
+        <div class="inline-flex flex-wrap items-center gap-2 bg-white/10 border border-white/20 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-wheat-100">
+          <span>Formation Bienvenue à la ferme</span>
+          <span aria-hidden="true">•</span>
+          <span>10h / 1,5 jour (Présentiel &amp; Distanciel)</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-white">
+          Kit Numérique d’Accompagnement — Inclure les publics à besoins particuliers à la ferme
+        </h1>
+        <p class="text-base sm:text-lg text-forest-50 max-w-3xl leading-relaxed">
+          Retrouvez au même endroit les repères de la formation, vos <strong>documents cadres à télécharger</strong> et votre <strong>assistant IA maïeutique</strong> pour transformer vos panneaux, fiches d’activités et pratiques d’accueil grâce au <strong>FALC</strong> et à la <strong>Conception Universelle des Apprentissages (CUA)</strong>.
+        </p>
+        <div class="pt-2 flex flex-wrap gap-3">
+          <a href="#tuteur-ia" class="inline-flex items-center gap-2 bg-wheat-500 hover:bg-wheat-600 text-forest-900 font-extrabold px-5 py-3 rounded-xl shadow-md transition">
+            <span>Lancer le Tuteur IA (FALC &amp; CUA)</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+          <a href="#documents" class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white border border-white/30 font-bold px-5 py-3 rounded-xl transition">
+            <span>Accéder aux documents cadres</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Encart objectif stagiaire -->
+      <div class="lg:col-span-4 bg-white text-ink rounded-2xl p-6 shadow-xl border-2 border-wheat-500">
+        <p class="text-xs font-extrabold uppercase tracking-wider text-wheat-700 mb-2">
+          Votre boussole pédagogique
+        </p>
+        <p class="font-bold text-forest-900 text-base mb-3">
+          « J’adapte mon accueil, mes activités et mes supports pour ouvrir ma ferme à tous les publics. »
+        </p>
+        <ul class="space-y-2 text-sm text-gray-800">
+          <li class="flex items-start gap-2">
+            <span class="text-forest-700 font-extrabold" aria-hidden="true">✓</span>
+            <span><strong>Identifier</strong> les besoins spécifiques des visiteurs sur l’exploitation.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-forest-700 font-extrabold" aria-hidden="true">✓</span>
+            <span><strong>Appliquer</strong> les règles du FALC et de l’accessibilité pédagogique (CUA).</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-forest-700 font-extrabold" aria-hidden="true">✓</span>
+            <span><strong>Réviser</strong> concrètement vos propres outils de visite ou d’animation.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <main id="contenu-principal" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-16">
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 1 : LE PARCOURS DE FORMATION (10H EN FORMAT MIXTE)            -->
+    <!-- ===================================================================== -->
+    <section id="parcours" aria-labelledby="titre-parcours" class="scroll-mt-28">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-wheat-700">Étape par étape • 10 heures / 1,5 jour</span>
+          <h2 id="titre-parcours" class="text-2xl sm:text-3xl font-extrabold text-forest-900 mt-1">
+            1. Votre parcours de formation mixte
+          </h2>
+        </div>
+        <div class="inline-flex items-center gap-2 bg-forest-100 text-forest-900 px-3.5 py-2 rounded-xl text-sm font-bold border border-forest-700/20">
+          <span>7h Présentiel</span>
+          <span aria-hidden="true">+</span>
+          <span>3h Distanciel</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Étape 1 -->
+        <article class="easy-card bg-white rounded-2xl p-5 border-2 border-forest-800/15 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-forest-800 text-white text-xs font-extrabold">J1 • Présentiel</span>
+              <span class="text-xs font-bold text-forest-700">3h30</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-forest-900 mb-2">
+              Comprendre les publics &amp; initier le FALC
+            </h3>
+            <p class="text-sm text-gray-800">
+              Identifier les différents types de besoins particuliers sur la ferme, repérer les freins dans le parcours visiteur et découvrir les règles de base du <strong>Facile à lire et à comprendre (FALC)</strong>.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-gray-200 text-xs font-bold text-forest-700">
+            Livrable : Choix de votre support à retravailler
+          </div>
+        </article>
+
+        <!-- Étape 2 -->
+        <article class="easy-card bg-white rounded-2xl p-5 border-2 border-wheat-500/40 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-wheat-100 text-wheat-700 border border-wheat-500/40 text-xs font-extrabold">Intersession • Visio</span>
+              <span class="text-xs font-bold text-wheat-700">1h30</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-forest-900 mb-2">
+              Explorer les ressources &amp; cadrer son outil
+            </h3>
+            <p class="text-sm text-gray-800">
+              Découvrir des ressources numériques et physiques (pictogrammes, gabarits, supports sensoriels) et préparer l’analyse de votre propre support avec l’aide du kit numérique.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-gray-200 text-xs font-bold text-wheat-700">
+            Livrable : Pré-diagnostic de votre support
+          </div>
+        </article>
+
+        <!-- Étape 3 -->
+        <article class="easy-card bg-white rounded-2xl p-5 border-2 border-forest-800/15 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-forest-800 text-white text-xs font-extrabold">J2 • Présentiel</span>
+              <span class="text-xs font-bold text-forest-700">3h30 (dont 2h atelier)</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-forest-900 mb-2">
+              Expérimenter &amp; refondre ses supports
+            </h3>
+            <p class="text-sm text-gray-800">
+              Manipuler des outils sensoriels/visuels, appliquer les repères de posture <strong>CUA</strong> et consacrer <strong>2 heures d’atelier pratique</strong> à la réécriture et mise en page de vos propres outils.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-gray-200 text-xs font-bold text-forest-700">
+            Livrable : Version retravaillée de votre support
+          </div>
+        </article>
+
+        <!-- Étape 4 -->
+        <article class="easy-card bg-white rounded-2xl p-5 border-2 border-wheat-500/40 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-wheat-100 text-wheat-700 border border-wheat-500/40 text-xs font-extrabold">Clôture • Visio</span>
+              <span class="text-xs font-bold text-wheat-700">1h30</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-forest-900 mb-2">
+              Présenter, partager &amp; évaluer ses acquis
+            </h3>
+            <p class="text-sm text-gray-800">
+              Présenter votre support finalisé au groupe, partager vos premiers retours de terrain à la ferme, consolider vos bonnes pratiques et réaliser le bilan final de la formation.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-gray-200 text-xs font-bold text-wheat-700">
+            Livrable : Support inclusif prêt à l’emploi
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2 : ENTRÉE IA MAÏEUTIQUE (OUTIL FALC & POSTURES CUA)          -->
+    <!-- ===================================================================== -->
+    <section id="tuteur-ia" aria-labelledby="titre-ia" class="scroll-mt-28">
+      <div class="mb-6">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-wheat-700">Compagnon pédagogique interactif</span>
+        <h2 id="titre-ia" class="text-2xl sm:text-3xl font-extrabold text-forest-900 mt-1">
+          2. Votre Tuteur IA Maïeutique : Outil FALC &amp; Postures CUA
+        </h2>
+        <p class="text-base text-gray-800 mt-2 max-w-4xl">
+          L’intelligence artificielle ne remplace pas votre métier d’agriculteur-trice : configurée en <strong>mode maïeutique</strong>, elle vous pose <strong>une ou deux questions simples à la fois</strong> pour vous aider à clarifier vos textes selon les règles du <strong>FALC</strong> et à ajuster votre posture d’accueil selon les <strong>3 principes de la Conception Universelle des Apprentissages (CUA)</strong>.
+        </p>
+      </div>
+
+      <!-- Rappel pédagogique express FALC + CUA -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+        <div class="easy-card bg-forest-50 border-2 border-forest-700/25 rounded-2xl p-5">
+          <h3 class="font-extrabold text-forest-900 text-base flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-forest-800 text-white text-xs">FALC</span>
+            Facile à lire et à comprendre
+          </h3>
+          <p class="text-sm text-gray-800 mt-2">
+            Une méthode européenne qui rend l’information écrite et visuelle accessible : <strong>une idée par phrase</strong>, des mots simples et concrets du quotidien, une police sans empattement aérée, des contrastes forts et des pictogrammes explicites.
+          </p>
+        </div>
+        <div class="easy-card bg-wheat-50 border-2 border-wheat-500/35 rounded-2xl p-5">
+          <h3 class="font-extrabold text-forest-900 text-base flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-wheat-600 text-white text-xs">CUA</span>
+            Conception Universelle des Apprentissages
+          </h3>
+          <p class="text-sm text-gray-800 mt-2">
+            Une posture d’animation inclusive qui varie les accès : <strong>1) Représentation</strong> (voir, entendre, toucher), <strong>2) Action &amp; expression</strong> (laisser plusieurs façons de participer ou répondre) et <strong>3) Engagement</strong> (rassurer, donner du sens, rythmer).
+          </p>
+        </div>
+      </div>
+
+      <!-- Configurateur du Prompt Maïeutique -->
+      <div class="easy-card bg-white rounded-2xl border-2 border-forest-800/20 shadow-md p-6 sm:p-8 mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-gray-200">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-forest-700">Étape A • Personnalisez votre consigne</span>
+            <h3 class="text-xl font-extrabold text-forest-900">
+              Préparez votre prompt maïeutique sur mesure
+            </h3>
+          </div>
+          <span class="text-xs font-semibold text-gray-600 bg-gray-100 px-3 py-1.5 rounded-lg">
+            Mise à jour automatique en direct
+          </span>
+        </div>
+
+        <!-- Champs de personnalisation -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-5">
+          <div>
+            <label for="selectObjectif" class="block text-sm font-extrabold text-forest-900 mb-1.5">
+              1. Que souhaitez-vous travailler avec le tuteur IA ?
+            </label>
+            <select
+              id="selectObjectif"
+              class="w-full rounded-xl border-2 border-gray-300 focus:border-forest-700 bg-cream px-3.5 py-3 text-sm font-semibold text-ink"
+            >
+              <option value="duo">Duo complet : Simplifier un support (FALC) + Adapter ma posture (CUA)</option>
+              <option value="falc">Focus FALC : Réécrire un texte, panneau ou fiche en Facile à lire et à comprendre</option>
+              <option value="cua">Focus Posture &amp; CUA : Préparer l’accueil et adapter le déroulé d’une animation</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="selectActivite" class="block text-sm font-extrabold text-forest-900 mb-1.5">
+              2. Quelle est votre activité sur la ferme ?
+            </label>
+            <select
+              id="selectActivite"
+              class="w-full rounded-xl border-2 border-gray-300 focus:border-forest-700 bg-cream px-3.5 py-3 text-sm font-semibold text-ink"
+            >
+              <option value="Ferme pédagogique / accueil de groupes (scolaires, IME, familles)">Ferme pédagogique / accueil de groupes</option>
+              <option value="Vente directe / magasin à la ferme">Vente directe / magasin à la ferme</option>
+              <option value="Visite guidée / découverte des animaux de la ferme">Visite guidée / découverte des animaux</option>
+              <option value="Atelier de transformation ou fabrication à la ferme">Atelier transformation / fabrication</option>
+              <option value="Autre activité agritouristique (hébergement, goûter à la ferme, événement)">Autre activité agritouristique</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-2">
+            <label for="inputContexte" class="block text-sm font-extrabold text-forest-900 mb-1.5">
+              3. Précisez votre support ou votre situation <span class="font-normal text-gray-600">(facultatif)</span>
+            </label>
+            <input
+              id="inputContexte"
+              type="text"
+              placeholder="Ex. : Panneau sur la traite des vaches, consignes de sécurité près de l’enclos, accueil d’un groupe d’adultes en situation de handicap..."
+              class="w-full rounded-xl border-2 border-gray-300 focus:border-forest-700 bg-cream px-4 py-3 text-sm text-ink placeholder:text-gray-500"
+            />
+          </div>
+        </div>
+
+        <!-- Zone d'affichage du Prompt généré -->
+        <div class="mt-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <label for="promptOutput" class="text-sm font-extrabold text-forest-900">
+              Prompt maïeutique généré (prêt à coller dans l’IA) :
+            </label>
+            <button
+              id="btnCopyOnly"
+              type="button"
+              class="inline-flex items-center gap-2 bg-forest-800 hover:bg-forest-900 text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>Copier mon prompt personnalisé</span>
+            </button>
+          </div>
+
+          <textarea
+            id="promptOutput"
+            rows="9"
+            readonly
+            class="prompt-scroll w-full rounded-xl border-2 border-forest-700/30 bg-forest-50/70 p-4 text-sm text-forest-900 font-mono leading-relaxed focus:outline-none"
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- Étape B : Choix de la plateforme IA avec Duck.ai en exergue -->
+      <div>
+        <div class="mb-4">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-forest-700">Étape B • Choisissez votre assistant IA</span>
+          <h3 class="text-xl font-extrabold text-forest-900">
+            Ouvrez une plateforme IA : le prompt est copié automatiquement !
+          </h3>
+        </div>
+
+        <!-- CARTE HÉROÏQUE : DUCK.AI -->
+        <div class="easy-card bg-gradient-to-r from-forest-900 to-forest-800 text-white rounded-2xl p-6 sm:p-8 border-4 border-wheat-500 shadow-xl mb-6 relative overflow-hidden">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-3 max-w-2xl">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 bg-wheat-500 text-forest-900 font-extrabold text-xs uppercase tracking-wider px-3 py-1 rounded-full shadow-xs">
+                  ⭐ Recommandé • Gratuit, anonyme &amp; sans compte
+                </span>
+                <span class="text-xs font-bold bg-white/15 text-wheat-100 px-2.5 py-1 rounded-full">
+                  Respect des données de votre ferme
+                </span>
+              </div>
+
+              <h4 class="text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-3">
+                <span>Duck.ai (par DuckDuckGo)</span>
+              </h4>
+
+              <p class="text-sm sm:text-base text-forest-50 leading-relaxed">
+                <strong>Pourquoi nous le privilégions en formation :</strong> accès immédiat en un clic <strong>sans créer de compte ni donner d’adresse e-mail</strong>. Vos échanges restent anonymisés et ne sont jamais utilisés pour entraîner les modèles d’IA. Vous pouvez choisir librement le moteur (GPT-4o mini, Claude, Llama, Mistral) directement sur la page.
+              </p>
+            </div>
+
+            <div class="shrink-0 flex flex-col sm:flex-row lg:flex-col gap-3">
+              <button
+                type="button"
+                data-ai-name="Duck.ai"
+                data-ai-url="https://duck.ai"
+                class="launch-ai-btn inline-flex items-center justify-center gap-2.5 bg-wheat-500 hover:bg-wheat-600 text-forest-900 font-extrabold text-base px-6 py-4 rounded-xl shadow-lg transition cursor-pointer"
+              >
+                <span>Copier le prompt &amp; ouvrir Duck.ai</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </button>
+              <p class="text-xs text-center text-wheat-100">
+                Une fois sur Duck.ai : collez avec <strong>Ctrl + V</strong> (ou appui long sur mobile)
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- GRILLE DES 5 AUTRES PLATEFORMES IA DEMANDÉES -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- 1. Mistral AI (Le Chat) -->
+          <article class="easy-card bg-white rounded-2xl p-5 border-2 border-gray-200 hover:border-forest-700 transition shadow-xs flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h4 class="font-extrabold text-lg text-forest-900">Mistral AI (Le Chat)</h4>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-900 border border-blue-200">
+                  IA Française
+                </span>
+              </div>
+              <p class="text-sm text-gray-700">
+                Assistant conversationnel français très performant en rédaction et reformulation en langue française.
+              </p>
+            </div>
+            <button
+              type="button"
+              data-ai-name="Mistral AI (Le Chat)"
+              data-ai-url="https://chat.mistral.ai"
+              class="launch-ai-btn mt-4 w-full inline-flex items-center justify-center gap-2 bg-forest-50 hover:bg-forest-800 text-forest-900 hover:text-white border-2 border-forest-800 font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer"
+            >
+              <span>Copier le prompt &amp; ouvrir</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </button>
+          </article>
+
+          <!-- 2. ChatGPT -->
+          <article class="easy-card bg-white rounded-2xl p-5 border-2 border-gray-200 hover:border-forest-700 transition shadow-xs flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h4 class="font-extrabold text-lg text-forest-900">ChatGPT</h4>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200">
+                  OpenAI
+                </span>
+              </div>
+              <p class="text-sm text-gray-700">
+                Utilisable gratuitement (avec ou sans compte selon les sessions) pour dialoguer pas à pas sur vos supports.
+              </p>
+            </div>
+            <button
+              type="button"
+              data-ai-name="ChatGPT"
+              data-ai-url="https://chatgpt.com"
+              class="launch-ai-btn mt-4 w-full inline-flex items-center justify-center gap-2 bg-forest-50 hover:bg-forest-800 text-forest-900 hover:text-white border-2 border-forest-800 font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer"
+            >
+              <span>Copier le prompt &amp; ouvrir</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </button>
+          </article>
+
+          <!-- 3. Gemini -->
+          <article class="easy-card bg-white rounded-2xl p-5 border-2 border-gray-200 hover:border-forest-700 transition shadow-xs flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h4 class="font-extrabold text-lg text-forest-900">Gemini</h4>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-900 border border-indigo-200">
+                  Google
+                </span>
+              </div>
+              <p class="text-sm text-gray-700">
+                Assistant Google pratique si vous possédez déjà un compte Google ou travaillez sur Google Docs.
+              </p>
+            </div>
+            <button
+              type="button"
+              data-ai-name="Gemini"
+              data-ai-url="https://gemini.google.com"
+              class="launch-ai-btn mt-4 w-full inline-flex items-center justify-center gap-2 bg-forest-50 hover:bg-forest-800 text-forest-900 hover:text-white border-2 border-forest-800 font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer"
+            >
+              <span>Copier le prompt &amp; ouvrir</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </button>
+          </article>
+
+          <!-- 4. Microsoft Copilot -->
+          <article class="easy-card bg-white rounded-2xl p-5 border-2 border-gray-200 hover:border-forest-700 transition shadow-xs flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h4 class="font-extrabold text-lg text-forest-900">Microsoft Copilot</h4>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-900 border border-sky-200">
+                  Accès libre
+                </span>
+              </div>
+              <p class="text-sm text-gray-700">
+                Accessible directement depuis votre navigateur sans inscription obligatoire pour structurer vos idées.
+              </p>
+            </div>
+            <button
+              type="button"
+              data-ai-name="Microsoft Copilot"
+              data-ai-url="https://copilot.microsoft.com"
+              class="launch-ai-btn mt-4 w-full inline-flex items-center justify-center gap-2 bg-forest-50 hover:bg-forest-800 text-forest-900 hover:text-white border-2 border-forest-800 font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer"
+            >
+              <span>Copier le prompt &amp; ouvrir</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </button>
+          </article>
+
+          <!-- 5. Claude -->
+          <article class="easy-card bg-white rounded-2xl p-5 border-2 border-gray-200 hover:border-forest-700 transition shadow-xs flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h4 class="font-extrabold text-lg text-forest-900">Claude</h4>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200">
+                  Anthropic
+                </span>
+              </div>
+              <p class="text-sm text-gray-700">
+                Particulièrement nuancé et pédagogique pour l’accompagnement maïeutique et l’analyse de posture (compte gratuit requis).
+              </p>
+            </div>
+            <button
+              type="button"
+              data-ai-name="Claude"
+              data-ai-url="https://claude.ai"
+              class="launch-ai-btn mt-4 w-full inline-flex items-center justify-center gap-2 bg-forest-50 hover:bg-forest-800 text-forest-900 hover:text-white border-2 border-forest-800 font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer"
+            >
+              <span>Copier le prompt &amp; ouvrir</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3 : BLOCS DE TÉLÉCHARGEMENT DES DOCUMENTS CADRES              -->
+    <!-- ===================================================================== -->
+    <section id="documents" aria-labelledby="titre-documents" class="scroll-mt-28">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-wheat-700">Boîte à outils de la formation</span>
+          <h2 id="titre-documents" class="text-2xl sm:text-3xl font-extrabold text-forest-900 mt-1">
+            3. Téléchargement des documents cadres
+          </h2>
+          <p class="text-base text-gray-800 mt-1">
+            Accédez aux supports de référence, grilles d’analyse et fiches mémo pour chaque temps de la formation.
+          </p>
+        </div>
+
+        <!-- Filtres par séquence -->
+        <div role="group" aria-label="Filtrer les documents par séquence" class="flex flex-wrap gap-2">
+          <button type="button" data-filter="all" class="doc-filter-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-forest-800 text-white border-2 border-forest-800 cursor-pointer transition">
+            Tous (6)
+          </button>
+          <button type="button" data-filter="j1" class="doc-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-forest-900 border-2 border-gray-300 hover:border-forest-700 cursor-pointer transition">
+            J1 • Comprendre &amp; FALC
+          </button>
+          <button type="button" data-filter="inter" class="doc-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-forest-900 border-2 border-gray-300 hover:border-forest-700 cursor-pointer transition">
+            Intersession • Ressources
+          </button>
+          <button type="button" data-filter="j2" class="doc-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-forest-900 border-2 border-gray-300 hover:border-forest-700 cursor-pointer transition">
+            J2 • Atelier &amp; CUA
+          </button>
+          <button type="button" data-filter="bilan" class="doc-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-forest-900 border-2 border-gray-300 hover:border-forest-700 cursor-pointer transition">
+            Bilan
+          </button>
+        </div>
+      </div>
+
+      <!-- Grille des 6 documents cadres -->
+      <div id="documentsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Les cartes sont injectées et gérées proprement via JS pour lier aperçu + téléchargement -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 4 : CHECK-LIST EXPRESS "MON SUPPORT EST-IL ACCESSIBLE ?"      -->
+    <!-- ===================================================================== -->
+    <section id="checklist" aria-labelledby="titre-checklist" class="scroll-mt-28">
+      <div class="easy-card bg-white rounded-2xl border-2 border-forest-800/20 shadow-md p-6 sm:p-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-gray-200">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-wheat-700">Auto-évaluation rapide avant impression</span>
+            <h2 id="titre-checklist" class="text-2xl font-extrabold text-forest-900 mt-1">
+              4. Check-list express : « Mon support est-il accessible ? »
+            </h2>
+          </div>
+          <button
+            id="resetChecklist"
+            type="button"
+            class="self-start md:self-auto text-xs font-bold text-gray-600 hover:text-forest-900 underline px-3 py-1.5 rounded-lg cursor-pointer"
+          >
+            Réinitialiser les cases
+          </button>
+        </div>
+
+        <!-- Barre de progression -->
+        <div class="mt-5 mb-6 bg-forest-50 border border-forest-700/20 rounded-xl p-4">
+          <div class="flex items-center justify-between text-sm font-extrabold text-forest-900 mb-2">
+            <span>Niveau d’accessibilité vérifié :</span>
+            <span id="checklistScoreText">0 / 6 critères validés</span>
+          </div>
+          <div class="w-full h-3.5 bg-gray-200 rounded-full overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="checklistProgressBarContainer">
+            <div id="checklistProgressBar" class="h-full bg-forest-700 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <p id="checklistFeedback" class="text-sm text-forest-900 font-semibold mt-2.5">
+            Cochez les critères ci-dessous en observant votre panneau, livret ou fiche d’activité.
+          </p>
+        </div>
+
+        <!-- 6 critères (3 FALC + 3 CUA) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Colonne FALC -->
+          <div class="space-y-3">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-forest-800 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-forest-700"></span>
+              Critères FALC (Clarté &amp; Lisibilité)
+            </h3>
+
+            <label class="flex items-start gap-3 p-3.5 rounded-xl border-2 border-gray-200 hover:border-forest-700 bg-cream cursor-pointer transition">
+              <input type="checkbox" class="check-item mt-1 w-5 h-5 accent-forest-800 rounded cursor-pointer shrink-0" />
+              <span class="text-sm text-ink">
+                <strong>Phrases courtes et mots simples :</strong> chaque phrase exprime une seule idée, à la voix active, sans sigle ni jargon agricole non expliqué.
+              </span>
+            </label>
+
+            <label class="flex items-start gap-3 p-3.5 rounded-xl border-2 border-gray-200 hover:border-forest-700 bg-cream cursor-pointer transition">
+              <input type="checkbox" class="check-item mt-1 w-5 h-5 accent-forest-800 rounded cursor-pointer shrink-0" />
+              <span class="text-sm text-ink">
+                <strong>Typographie et contrastes nets :</strong> police sans empattement (type Arial, Atkinson, Verdana), taille suffisante (min. 14 pt sur papier) et texte foncé sur fond clair uni.
+              </span>
+            </label>
+
+            <label class="flex items-start gap-3 p-3.5 rounded-xl border-2 border-gray-200 hover:border-forest-700 bg-cream cursor-pointer transition">
+              <input type="checkbox" class="check-item mt-1 w-5 h-5 accent-forest-800 rounded cursor-pointer shrink-0" />
+              <span class="text-sm text-ink">
+                <strong>Repères visuels explicites :</strong> chaque consigne ou étape importante est accompagnée d’un pictogramme ou d’une photo réelle placée à gauche du texte.
+              </span>
+            </label>
+          </div>
+
+          <!-- Colonne CUA & Posture -->
+          <div class="space-y-3">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-wheat-700 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-wheat-500"></span>
+              Critères CUA &amp; Posture d’accueil
+            </h3>
+
+            <label class="flex items-start gap-3 p-3.5 rounded-xl border-2 border-gray-200 hover:border-wheat-600 bg-cream cursor-pointer transition">
+              <input type="checkbox" class="check-item mt-1 w-5 h-5 accent-wheat-600 rounded cursor-pointer shrink-0" />
+              <span class="text-sm text-ink">
+                <strong>Multiples moyens de représentation :</strong> l’information est accessible par plusieurs sens (oral simple + visuel + objet à toucher/sentir sur la ferme).
+              </span>
+            </label>
+
+            <label class="flex items-start gap-3 p-3.5 rounded-xl border-2 border-gray-200 hover:border-wheat-600 bg-cream cursor-pointer transition">
+              <input type="checkbox" class="check-item mt-1 w-5 h-5 accent-wheat-600 rounded cursor-pointer shrink-0" />
+              <span class="text-sm text-ink">
+                <strong>Multiples moyens d’action :</strong> le visiteur peut participer ou répondre sans obligation de lire ou d’écrire (montrer, manipuler, choisir une carte image).
+              </span>
+            </label>
+
+            <label class="flex items-start gap-3 p-3.5 rounded-xl border-2 border-gray-200 hover:border-wheat-600 bg-cream cursor-pointer transition">
+              <input type="checkbox" class="check-item mt-1 w-5 h-5 accent-wheat-600 rounded cursor-pointer shrink-0" />
+              <span class="text-sm text-ink">
+                <strong>Accueil rassurant &amp; prévisible :</strong> le déroulé de la visite, les règles de sécurité et les temps de pause sont annoncés dès l’arrivée sur la ferme.
+              </span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pied de page sobre -->
+  <footer class="bg-forest-900 text-forest-100 border-t-4 border-wheat-500 py-8 px-4 sm:px-6 mt-12">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div>
+        <p class="font-extrabold text-white">
+          Bienvenue à la ferme — Formation « Inclure les publics à besoins particuliers »
+        </p>
+        <p class="text-xs text-forest-100/80 mt-0.5">
+          Rendre ses supports et ses activités accessibles au plus grand nombre (10h / 1,5 jour)
+        </p>
+      </div>
+      <div class="text-xs text-forest-100/80 text-center sm:text-right">
+        Kit numérique d’accompagnement stagiaires • Conçu selon les repères FALC &amp; CUA
+      </div>
+    </div>
+  </footer>
+
+  <!-- Notification flottante (Toast) lors de la copie / ouverture IA -->
+  <div
+    id="toastNotification"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 max-w-md bg-forest-900 text-white border-2 border-wheat-500 rounded-2xl p-4 shadow-2xl transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300"
+  >
+    <div class="flex items-start gap-3">
+      <div class="w-8 h-8 rounded-full bg-wheat-500 text-forest-900 font-extrabold flex items-center justify-center shrink-0">
+        ✓
+      </div>
+      <div class="text-sm">
+        <p id="toastTitle" class="font-extrabold text-wheat-100">Prompt copié !</p>
+        <p id="toastMessage" class="text-xs text-white/90 mt-1 leading-relaxed">
+          Collez-le dans la zone de discussion avec Ctrl+V (ou appui long sur mobile).
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale d'aperçu / secours si le fichier PDF/DOCX n'est pas encore déposé sur GitHub -->
+  <div
+    id="docModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalDocTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4"
+  >
+    <div class="bg-white rounded-2xl max-w-2xl w-full border-2 border-forest-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="bg-forest-800 text-white px-6 py-4 flex items-center justify-between gap-3">
+        <div>
+          <span id="modalDocSeq" class="text-xs font-extrabold uppercase tracking-wider text-wheat-100">Séquence</span>
+          <h3 id="modalDocTitle" class="text-lg font-extrabold">Titre du document</h3>
+        </div>
+        <button id="closeDocModal" type="button" aria-label="Fermer la fenêtre" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-4 text-sm text-ink">
+        <div class="bg-wheat-50 border border-wheat-500/40 rounded-xl p-3.5 text-xs text-wheat-700">
+          <strong>Information espace formateur (GitHub Pages) :</strong> le fichier cible <code id="modalFilePath" class="font-mono font-bold bg-white px-1.5 py-0.5 rounded border">documents/...</code> n’a pas encore été déposé dans le dépôt. En attendant son ajout, vous pouvez consulter et télécharger immédiatement la <strong>fiche mémo prête à l’emploi</strong> ci-dessous.
+        </div>
+
+        <div>
+          <h4 class="font-extrabold text-forest-900 mb-2">Contenu cadre du document :</h4>
+          <pre id="modalDocContent" class="whitespace-pre-wrap font-sans text-sm bg-cream border border-gray-200 rounded-xl p-4 leading-relaxed text-gray-800"></pre>
+        </div>
+      </div>
+
+      <div class="bg-gray-50 px-6 py-4 border-t border-gray-200 flex flex-wrap items-center justify-end gap-3">
+        <button id="closeDocModalBtn" type="button" class="px-4 py-2.5 rounded-xl border border-gray-300 bg-white hover:bg-gray-100 text-sm font-bold text-gray-700 cursor-pointer">
+          Fermer
+        </button>
+        <button id="downloadFallbackBtn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-forest-800 hover:bg-forest-900 text-white text-sm font-extrabold shadow-sm cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>Télécharger la fiche mémo (.md)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SCRIPTS AUTONOMES                                                     -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. BASULE MODE LECTURE FACILITÉE (CONFORT DYS / FALC)
+    const toggleEasyReadBtn = document.getElementById('toggleEasyRead');
+    const easyReadBadge = document.getElementById('easyReadBadge');
+
+    toggleEasyReadBtn.addEventListener('click', () => {
+      const htmlEl = document.documentElement;
+      const isEnabled = htmlEl.classList.toggle('easy-read-mode');
+      toggleEasyReadBtn.setAttribute('aria-pressed', String(isEnabled));
+      easyReadBadge.textContent = isEnabled ? 'Actif' : 'Inactif';
+      easyReadBadge.className = isEnabled
+        ? 'text-xs font-extrabold uppercase px-2 py-0.5 rounded-md bg-wheat-500 text-forest-900'
+        : 'text-xs font-extrabold uppercase px-2 py-0.5 rounded-md bg-white border border-forest-700/30 text-forest-800';
+    });
+
+    // 2. GÉNÉRATEUR DYNAMIQUE DU PROMPT MAÏEUTIQUE (FALC & CUA)
+    const selectObjectif = document.getElementById('selectObjectif');
+    const selectActivite = document.getElementById('selectActivite');
+    const inputContexte = document.getElementById('inputContexte');
+    const promptOutput = document.getElementById('promptOutput');
+
+    function updateMaieuticPrompt() {
+      const objectif = selectObjectif.value;
+      const activite = selectActivite.value;
+      const contexteLibre = inputContexte.value.trim();
+
+      let missionSpecifique = '';
+      if (objectif === 'falc') {
+        missionSpecifique = `Ma priorité aujourd'hui est de réécrire et mettre en page un support écrit ou visuel (panneau, fiche d'activité, livret d'accueil, consigne) selon les règles officielles du FALC (Facile à lire et à comprendre - Inclusion Europe).`;
+      } else if (objectif === 'cua') {
+        missionSpecifique = `Ma priorité aujourd'hui est d'adapter ma posture d'accueil et le déroulé d'une animation sur ma ferme en m'appuyant sur les 3 principes de la Conception Universelle des Apprentissages (CUA : multiples moyens de représentation, d'action/expression et d'engagement).`;
+      } else {
+        missionSpecifique = `Mon objectif est double :
+1) Simplifier un support de visite ou d'activité selon les règles du FALC (Facile à lire et à comprendre).
+2) Ajuster ma posture d'accueil et mes médiations sensorielles selon les 3 principes de la Conception Universelle des Apprentissages (CUA).`;
+      }
+
+      const precisionContexte = contexteLibre
+        ? `\nSupport ou situation précise que je souhaite travailler : "${contexteLibre}".`
+        : '';
+
+      const promptText = `Tu es un tuteur pédagogique bienveillant spécialisé dans l'accueil inclusif en milieu agricole (réseau Bienvenue à la ferme), la méthode FALC (Facile à lire et à comprendre) et la Conception Universelle des Apprentissages (CUA).
+
+Mon contexte : Je suis agriculteur-trice et je développe l'accueil sur mon exploitation (${activite}).${precisionContexte}
+${missionSpecifique}
+
+RÈGLES STRICTES DE TON ACCOMPAGNEMENT (MÉTHODE MAÏEUTIQUE) :
+1. Ne rédige JAMAIS tout le support à ma place dès le début.
+2. Procède uniquement par maïeutique : pose-moi 1 à 2 questions courtes, concrètes et accessibles à la fois, puis attends ma réponse avant de passer à l'étape suivante.
+3. Valorise mon savoir-faire de terrain et ancre tes questions dans la réalité concrète d'une ferme (animaux, sécurité, outils, odeurs, bruit, rythme de visite).
+4. Guide-moi progressivement sur :
+   - Le public accueilli et ses besoins spécifiques (repères rassurants, rythme, compréhension).
+   - Les règles FALC (une idée par phrase, mots simples et concrets, voix active, suppression du jargon, choix des pictogrammes et de la mise en page).
+   - Les 3 leviers CUA (proposer plusieurs façons de percevoir l'information, plusieurs façons de participer sans dépendre uniquement de l'écrit, et maintenir l'engagement).
+
+Commence maintenant par me saluer chaleureusement en tant que tuteur de la formation Bienvenue à la ferme et pose-moi ta première question pour démarrer.`;
+
+      promptOutput.value = promptText;
+    }
+
+    selectObjectif.addEventListener('change', updateMaieuticPrompt);
+    selectActivite.addEventListener('change', updateMaieuticPrompt);
+    inputContexte.addEventListener('input', updateMaieuticPrompt);
+    updateMaieuticPrompt();
+
+    // Fonction de copie robuste (compatible iframes & navigateurs modernes)
+    function copyPromptToClipboard() {
+      const text = promptOutput.value;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      promptOutput.select();
+      promptOutput.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+      } catch (e) {
+        // Silencieux si bloqué
+      }
+      window.getSelection().removeAllRanges();
+    }
+
+    // Notification Toast
+    let toastTimeout;
+    function showToast(title, message) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastMessage').textContent = message;
+      toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+      }, 5500);
+    }
+
+    document.getElementById('btnCopyOnly').addEventListener('click', () => {
+      copyPromptToClipboard();
+      showToast(
+        'Prompt maïeutique copié !',
+        'Vous pouvez maintenant le coller dans votre assistant IA préféré avec Ctrl+V.'
+      );
+    });
+
+    // Boutons d'ouverture des plateformes IA (Duck.ai + 5 autres)
+    document.querySelectorAll('.launch-ai-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const aiName = btn.getAttribute('data-ai-name');
+        const aiUrl = btn.getAttribute('data-ai-url');
+        copyPromptToClipboard();
+        showToast(
+          `Prompt copié → Ouverture de ${aiName}`,
+          `Collez le prompt dans la zone de message de ${aiName} avec Ctrl+V (ou appui long sur mobile) pour démarrer le dialogue.`
+        );
+        window.open(aiUrl, '_blank', 'noopener,noreferrer');
+      });
+    });
+
+    // 3. DOCUMENTS CADRES DE LA FORMATION (AFFICHAGE, FILTRAGE & GESTION DU TÉLÉCHARGEMENT)
+    const frameworkDocuments = [
+      {
+        id: 'doc-1',
+        seq: 'j1',
+        seqLabel: 'J1 • Présentiel',
+        format: 'PDF',
+        title: 'Diaporama cadre : Accueillir les publics à besoins particuliers',
+        description: 'Synthèse des différents types de besoins particuliers (sensoriels, moteurs, cognitifs, DYS, barrière de la langue) et repères sur les freins/leviers à la ferme.',
+        path: 'documents/01-diaporama-accessibilite-ferme.pdf',
+        fallbackContent: `# DIAPORAMA CADRE — ACCUEILLIR LES PUBLICS À BESOINS PARTICULIERS\nFormation Bienvenue à la ferme (10h / 1,5 jour)\n\n1. COMPRENDRE LA DIVERSITÉ DES PUBLICS\n- Handicaps moteurs (accès, cheminements, hauteur des supports).\n- Handicaps sensoriels (déficience visuelle : contrastes, relief ; déficience auditive : face à face, supports visuels).\n- Handicaps mentaux / cognitifs et troubles TND/DYS (repères temporels, phrases courtes, pictos).\n- Publics allophones ou peu lecteurs.\n\n2. LE PARCOURS VISITEUR SUR LA FERME\n- Avant la visite : préparer l'arrivée (plan simple, photos des lieux, déroulement).\n- Pendant la visite : annoncer chaque étape, sécuriser l'approche des animaux, proposer des temps calmes.\n- Après la visite : laisser une trace visuelle ou sensorielle.`
+      },
+      {
+        id: 'doc-2',
+        seq: 'j1',
+        seqLabel: 'J1 • Présentiel',
+        format: 'PDF',
+        title: 'Mémo pratique des règles du FALC (Facile à lire et à comprendre)',
+        description: 'Les règles essentielles d’Inclusion Europe adaptées au vocabulaire agricole : rédaction, mise en page, typographie et usage des pictogrammes.',
+        path: 'documents/02-memo-regles-falc.pdf',
+        fallbackContent: `# MÉMO PRATIQUE DES RÈGLES DU FALC À LA FERME\n\n1. RÉDIGER EN FALC\n- Une seule idée par phrase.\n- Phrases courtes (10 à 15 mots maximum).\n- Utiliser le "vous" ou le "je", privilégier la voix active.\n- Éviter les négations complexes, les métaphores et les sigles.\n- Expliquer chaque mot technique agricole avec un exemple concret.\n\n2. METTRE EN PAGE\n- Police sans empattement (Arial, Atkinson Hyperlegible, Verdana), taille 14 pt minimum.\n- Aligner le texte à gauche (jamais justifié).\n- Aller à la ligne à chaque nouvelle phrase.\n- Placer une image ou un pictogramme clair à gauche de chaque paragraphe.\n- Contraste fort : texte noir ou vert très foncé sur fond blanc ou crème uni.`
+      },
+      {
+        id: 'doc-3',
+        seq: 'inter',
+        seqLabel: 'Intersession • Visio',
+        format: 'PDF',
+        title: 'Annuaire des ressources numériques et physiques accessibles',
+        description: 'Sélection de banques de pictogrammes libres de droits (ARASAAC, SantéBD), outils de mise en page FALC et idées de mallettes sensorielles.',
+        path: 'documents/03-annuaire-ressources-pictogrammes.pdf',
+        fallbackContent: `# ANNUAIRE DES RESSOURCES NUMÉRIQUES ET PHYSIQUES\n\n1. BANQUES DE PICTOGRAMMES GRATUITES\n- ARASAAC (arasaac.org) : milliers de pictogrammes clairs sur les animaux, outils, gestes et sécurité.\n- SantéBD (santebd.org) : modèles de fiches explicatives illustrées en FALC.\n- Mulberry Symbols : pictogrammes épurés libres de droits.\n\n2. OUTILS DE MISE EN PAGE & AUDIO\n- Gabarits LibreOffice / Word / Canva avec marges larges et grilles image + texte.\n- Générateurs de QR codes vers des capsules audio courtes (enregistrement vocal de la consigne par l'agriculteur).\n\n3. RESSOURCES PHYSIQUES SUR LA FERME\n- Échantillons tactiles (laine, grains, paille, cuir, bois).\n- Cartes plastifiées grand format (A4/A5) avec anneau pour le déroulé de la visite.`
+      },
+      {
+        id: 'doc-4',
+        seq: 'j2',
+        seqLabel: 'J2 • Atelier & CUA',
+        format: 'DOCX',
+        title: 'Grille d’auto-diagnostic de mon support de visite ou d’activité',
+        description: 'Grille pas-à-pas utilisée lors du diagnostic croisé et de l’atelier pratique de 2h pour évaluer et refondre vos panneaux ou fiches.',
+        path: 'documents/04-grille-autodiagnostic-support.docx',
+        fallbackContent: `# GRILLE D'AUTO-DIAGNOSTIC D'UN SUPPORT DE FERME\n\nNom du support analysé : _______________________\nPublics visés : _______________________________\n\n[ ] 1. L'objectif du support est clair dès le titre.\n[ ] 2. Les informations secondaires ont été supprimées pour garder l'essentiel.\n[ ] 3. Chaque phrase contient une seule information.\n[ ] 4. Le vocabulaire agricole est expliqué simplement.\n[ ] 5. Des photos réelles de la ferme ou des pictogrammes soutiennent le texte.\n[ ] 6. La taille des caractères permet une lecture debout à 1 mètre (pour un panneau).\n[ ] 7. Une alternative tactile, sonore ou orale est prévue pendant l'animation.`
+      },
+      {
+        id: 'doc-5',
+        seq: 'j2',
+        seqLabel: 'J2 • Atelier & CUA',
+        format: 'PDF',
+        title: 'Repères Posture d’accueil & Conception Universelle (CUA)',
+        description: 'Fiche synthèse sur les 3 leviers de la CUA appliqués à l’animation agricole : multiplier les accès, varier les modes de participation et sécuriser.',
+        path: 'documents/05-reperes-posture-cua.pdf',
+        fallbackContent: `# REPÈRES POSTURE D'ACCUEIL & CONCEPTION UNIVERSELLE (CUA)\n\nPRINCIPE 1 — MULTIPLES MOYENS DE REPRÉSENTATION (Le "Quoi")\n- Doubler la parole par le geste, l'objet réel et le visuel.\n- Montrer avant de faire faire.\n\nPRINCIPE 2 — MULTIPLES MOYENS D'ACTION ET D'EXPRESSION (Le "Comment")\n- Proposer plusieurs façons de réussir l'atelier (ex. : semer à la main, avec un semoir adapté ou en binôme).\n- Permettre de répondre sans parler ou écrire (montrer du doigt, lever une carte).\n\nPRINCIPE 3 — MULTIPLES MOYENS D'ENGAGEMENT (Le "Pourquoi")\n- Structurer le temps (début, milieu, fin) avec un repère visuel.\n- Valoriser chaque participation et prévoir un espace de repli calme si besoin.`
+      },
+      {
+        id: 'doc-6',
+        seq: 'bilan',
+        seqLabel: 'Clôture • Visio',
+        format: 'PDF',
+        title: 'Feuille de route de déploiement & bilan de fin de formation',
+        description: 'Trame de présentation de votre outil finalisé lors de la visio de clôture et plan d’action pour poursuivre la démarche sur votre ferme.',
+        path: 'documents/06-feuille-route-atelier-bilan.pdf',
+        fallbackContent: `# FEUILLE DE ROUTE DE DÉPLOIEMENT SUR MA FERME\n\n1. MON SUPPORT RETRAVAILLÉ\n- Support choisi : _____________________________\n- Principales améliorations FALC & CUA apportées : _____________________________\n\n2. TEST SUR LE TERRAIN\n- Date du premier test avec des visiteurs ou partenaires : _____________________\n- Ajustements observés : _______________________\n\n3. PROCHAINES ÉTAPES SUR MON EXPLOITATION\n- Support n°2 à adapter : _________________________\n- Partenaire local à contacter (IME, école, office de tourisme) : _________________`
+      }
+    ];
+
+    const documentsGrid = document.getElementById('documentsGrid');
+    const docModal = document.getElementById('docModal');
+    let currentFallbackDoc = null;
+
+    function renderDocuments(filter = 'all') {
+      documentsGrid.innerHTML = '';
+      const filtered = filter === 'all'
+        ? frameworkDocuments
+        : frameworkDocuments.filter((d) => d.seq === filter);
+
+      filtered.forEach((doc) => {
+        const badgeColor = doc.format === 'DOCX'
+          ? 'bg-blue-50 text-blue-900 border-blue-200'
+          : 'bg-red-50 text-red-900 border-red-200';
+
+        const card = document.createElement('article');
+        card.className = 'easy-card bg-white rounded-2xl p-5 border-2 border-gray-200 hover:border-forest-700 transition shadow-xs flex flex-col justify-between';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-forest-50 text-forest-800 border border-forest-700/20">
+                ${doc.seqLabel}
+              </span>
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-md border ${badgeColor}">
+                ${doc.format}
+              </span>
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold text-forest-900 mb-2 leading-snug">
+              ${doc.title}
+            </h3>
+            <p class="text-sm text-gray-700 leading-relaxed">
+              ${doc.description}
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-gray-100 flex items-center gap-2">
+            <a
+              href="${doc.path}"
+              download
+              data-doc-id="${doc.id}"
+              class="doc-download-link flex-1 inline-flex items-center justify-center gap-2 bg-forest-800 hover:bg-forest-900 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Télécharger (${doc.format})</span>
+            </a>
+            <button
+              type="button"
+              data-preview-id="${doc.id}"
+              title="Aperçu rapide du contenu"
+              aria-label="Aperçu rapide de ${doc.title}"
+              class="doc-preview-btn p-2.5 rounded-xl border-2 border-gray-300 hover:border-forest-700 text-forest-900 bg-cream transition cursor-pointer"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+            </button>
+          </div>
+        `;
+        documentsGrid.appendChild(card);
+      });
+
+      attachDocumentEvents();
+    }
+
+    function openDocModal(doc) {
+      currentFallbackDoc = doc;
+      document.getElementById('modalDocSeq').textContent = `${doc.seqLabel} • Format cible : ${doc.format}`;
+      document.getElementById('modalDocTitle').textContent = doc.title;
+      document.getElementById('modalFilePath').textContent = doc.path;
+      document.getElementById('modalDocContent').textContent = doc.fallbackContent;
+      docModal.classList.remove('hidden');
+      docModal.classList.add('flex');
+    }
+
+    function closeDocModalFn() {
+      docModal.classList.add('hidden');
+      docModal.classList.remove('flex');
+    }
+
+    function attachDocumentEvents() {
+      // Bouton aperçu direct
+      document.querySelectorAll('.doc-preview-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const doc = frameworkDocuments.find((d) => d.id === btn.getAttribute('data-preview-id'));
+          if (doc) openDocModal(doc);
+        });
+      });
+
+      // Vérification intelligente de l'existence du fichier PDF/DOCX sur GitHub Pages
+      document.querySelectorAll('.doc-download-link').forEach((link) => {
+        link.addEventListener('click', async (e) => {
+          const doc = frameworkDocuments.find((d) => d.id === link.getAttribute('data-doc-id'));
+          if (!doc) return;
+
+          // Si ouvert en local (file://) ou si le fichier n'est pas encore déposé dans /documents/
+          if (window.location.protocol === 'file:') {
+            e.preventDefault();
+            openDocModal(doc);
+            return;
+          }
+
+          e.preventDefault();
+          try {
+            const response = await fetch(doc.path, { method: 'HEAD' });
+            if (response.ok) {
+              const tempLink = document.createElement('a');
+              tempLink.href = doc.path;
+              tempLink.download = doc.path.split('/').pop();
+              document.body.appendChild(tempLink);
+              tempLink.click();
+              document.body.removeChild(tempLink);
+              showToast('Téléchargement lancé', `Le fichier "${doc.title}" est en cours de téléchargement.`);
+            } else {
+              openDocModal(doc);
+            }
+          } catch (err) {
+            openDocModal(doc);
+          }
+        });
+      });
+    }
+
+    document.getElementById('closeDocModal').addEventListener('click', closeDocModalFn);
+    document.getElementById('closeDocModalBtn').addEventListener('click', closeDocModalFn);
+    docModal.addEventListener('click', (e) => {
+      if (e.target === docModal) closeDocModalFn();
+    });
+
+    document.getElementById('downloadFallbackBtn').addEventListener('click', () => {
+      if (!currentFallbackDoc) return;
+      const blob = new Blob([currentFallbackDoc.fallbackContent], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${currentFallbackDoc.id}-fiche-memo.md`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Fiche mémo téléchargée', 'Le document de synthèse a été enregistré sur votre appareil.');
+    });
+
+    // Filtres des documents
+    document.querySelectorAll('.doc-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.doc-filter-btn').forEach((b) => {
+          b.className = 'doc-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-forest-900 border-2 border-gray-300 hover:border-forest-700 cursor-pointer transition';
+        });
+        btn.className = 'doc-filter-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-forest-800 text-white border-2 border-forest-800 cursor-pointer transition';
+        renderDocuments(btn.getAttribute('data-filter'));
+      });
+    });
+
+    renderDocuments('all');
+
+    // 4. CHECK-LIST EXPRESS INTERACTIVE (FALC + CUA)
+    const checkItems = document.querySelectorAll('.check-item');
+    const scoreText = document.getElementById('checklistScoreText');
+    const progressBar = document.getElementById('checklistProgressBar');
+    const progressContainer = document.getElementById('checklistProgressBarContainer');
+    const feedbackText = document.getElementById('checklistFeedback');
+
+    function updateChecklistScore() {
+      const total = checkItems.length;
+      const checked = Array.from(checkItems).filter((c) => c.checked).length;
+      const percent = Math.round((checked / total) * 100);
+
+      scoreText.textContent = `${checked} / ${total} critères validés`;
+      progressBar.style.width = `${percent}%`;
+      progressContainer.setAttribute('aria-valuenow', String(checked));
+
+      if (checked === 0) {
+        feedbackText.textContent = 'Cochez les critères ci-dessous en observant votre panneau, livret ou fiche d’activité.';
+      } else if (checked <= 2) {
+        feedbackText.textContent = 'Bon début ! Utilisez le Tuteur IA ci-dessus pour retravailler les points non encore cochés.';
+      } else if (checked <= 5) {
+        feedbackText.textContent = 'Très bonne progression : votre support est déjà bien engagé dans une démarche inclusive.';
+      } else {
+        feedbackText.textContent = 'Bravo ! Votre support réunit les repères clés du FALC et de la Conception Universelle (CUA).';
+      }
+    }
+
+    checkItems.forEach((item) => item.addEventListener('change', updateChecklistScore));
+
+    document.getElementById('resetChecklist').addEventListener('click', () => {
+      checkItems.forEach((item) => {
+        item.checked = false;
+      });
+      updateChecklistScore();
+    });
+  </script>
+</body>
+</html>
