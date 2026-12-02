@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kit Numérique — Inclure les publics à besoins particuliers à la ferme</title>
+  <style>
+    :root {
+      --green-dark: #1b4332;
+      --green-main: #2d6a4f;
+      --green-mid: #40916c;
+      --green-soft: #f0f7f4;
+      --green-tint: #f7fbf9;
+      --green-border: #b7e4c7;
+      --green-border-strong: #74c69d;
+      --amber-dark: #92400e;
+      --amber-main: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #f59e0b;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --bg-page: #f5f8f6;
+      --bg-card: #ffffff;
+      --border-neutral: #d1ddd6;
+      --terminal-bg: #1e293b;
+      --terminal-text: #f8fafc;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 8px rgba(27, 67, 50, 0.06);
+      --shadow-md: 0 6px 20px rgba(27, 67, 50, 0.09);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body.easy-read {
+      font-size: 1.15rem;
+      line-height: 1.85;
+      letter-spacing: 0.02em;
+      word-spacing: 0.08em;
+    }
+
+    body.easy-read p,
+    body.easy-read li,
+    body.easy-read .step-card p,
+    body.easy-read .doc-desc {
+      max-width: 68ch;
+      line-height: 1.85;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    /* En-tête blanc structuré */
+    header.site-header {
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border-neutral);
+      padding: 1.75rem 1.25rem 1.35rem;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .home-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background-color: var(--green-dark);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.25rem;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background-color: var(--amber-soft);
+      border: 1px solid #fcd34d;
+      color: var(--amber-main);
+      font-weight: 800;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.25rem 0.75rem;
+      border-radius: 8px;
+      margin-bottom: 0.55rem;
+    }
+
+    header.site-header h1 {
+      font-size: clamp(1.45rem, 2.7vw, 2.05rem);
+      font-weight: 800;
+      color: var(--green-dark);
+      line-height: 1.25;
+      margin-bottom: 0.45rem;
+    }
+
+    header.site-header p.lead {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      max-width: 72ch;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e8f0ec;
+    }
+
+    .btn-easy-read {
+      background-color: #ffffff;
+      color: var(--green-dark);
+      border: 2px solid var(--green-dark);
+      border-radius: 12px;
+      padding: 0.5rem 1rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-easy-read:hover {
+      background-color: var(--green-soft);
+    }
+
+    .status-pill {
+      background-color: var(--green-soft);
+      border: 1px solid var(--green-border);
+      color: var(--green-dark);
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .btn-easy-read[aria-pressed="true"] {
+      background-color: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber-dark);
+    }
+
+    .btn-easy-read[aria-pressed="true"] .status-pill {
+      background-color: var(--amber-main);
+      border-color: var(--amber-main);
+      color: #ffffff;
+    }
+
+    nav.quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    nav.quick-nav a {
+      background-color: var(--green-soft);
+      color: var(--green-dark);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--green-border);
+      transition: all 0.18s ease;
+    }
+
+    nav.quick-nav a:hover {
+      background-color: var(--green-dark);
+      color: #ffffff;
+      border-color: var(--green-dark);
+    }
+
+    /* Conteneur principal */
+    main.container {
+      max-width: 1120px;
+      margin: 2rem auto 3.5rem;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.2rem;
+    }
+
+    section.card-section {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-neutral);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--green-main);
+      margin-bottom: 0.3rem;
+    }
+
+    section.card-section h2 {
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 0.55rem;
+      line-height: 1.3;
+    }
+
+    .section-intro {
+      margin-bottom: 1.35rem;
+      font-size: 1.02rem;
+      color: var(--text-main);
+    }
+
+    /* Section 1 : Assistant IA */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .step-card {
+      background-color: var(--green-soft);
+      border-left: 4px solid var(--green-dark);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.2rem;
+    }
+
+    .step-card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .ai-launcher-box {
+      background-color: var(--green-tint);
+      border: 1.5px dashed var(--green-border-strong);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 1.4rem;
+      text-align: center;
+    }
+
+    .btn-copy-main {
+      background-color: var(--green-main);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.75rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      box-shadow: 0 4px 12px rgba(45, 106, 79, 0.22);
+      transition: background-color 0.2s, transform 0.15s;
+    }
+
+    .btn-copy-main:hover {
+      background-color: var(--green-dark);
+      transform: translateY(-1px);
+    }
+
+    .copy-feedback {
+      display: none;
+      margin-top: 0.65rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--green-dark);
+    }
+
+    .copy-feedback.visible {
+      display: block;
+    }
+
+    .ai-buttons-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-top: 1.2rem;
+    }
+
+    .ai-buttons-row + .ai-buttons-row {
+      margin-top: 0.65rem;
+    }
+
+    .btn-ai-link {
+      background-color: #ffffff;
+      color: var(--text-main);
+      border: 1.5px solid var(--border-neutral);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 1.05rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.18s ease;
+    }
+
+    .btn-ai-link:hover {
+      border-color: var(--green-main);
+      background-color: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .btn-ai-link.featured {
+      border: 2px solid var(--green-main);
+      color: var(--green-dark);
+    }
+
+    .btn-ai-link .sub-badge {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--green-main);
+      background-color: var(--green-soft);
+      padding: 0.12rem 0.45rem;
+      border-radius: 6px;
+    }
+
+    details.prompt-details {
+      margin-top: 1.35rem;
+      background-color: #ffffff;
+      border: 1px solid var(--green-border);
+      border-radius: var(--radius-md);
+      text-align: left;
+      overflow: hidden;
+    }
+
+    details.prompt-details summary {
+      padding: 0.9rem 1.15rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--green-dark);
+      cursor: pointer;
+      background-color: var(--green-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .btn-reset-prompt {
+      background-color: #ffffff;
+      color: var(--green-dark);
+      border: 1px solid var(--green-border-strong);
+      border-radius: 6px;
+      padding: 0.3rem 0.7rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-reset-prompt:hover {
+      background-color: var(--green-dark);
+      color: #ffffff;
+    }
+
+    .prompt-body {
+      padding: 1.15rem;
+    }
+
+    .tip-amber {
+      background-color: var(--amber-soft);
+      border-left: 4px solid var(--amber-border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      font-size: 0.92rem;
+      color: var(--amber-dark);
+      margin-bottom: 1rem;
+    }
+
+    .prompt-textarea {
+      width: 100%;
+      min-height: 270px;
+      background-color: var(--terminal-bg);
+      color: var(--terminal-text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      padding: 1.15rem;
+      border: none;
+      border-radius: var(--radius-sm);
+      resize: vertical;
+    }
+
+    /* Bloc mode d'emploi importation documents */
+    .context-guide-box {
+      margin-top: 1.45rem;
+      background-color: var(--green-soft);
+      border: 1px solid var(--green-border);
+      border-left: 5px solid var(--green-dark);
+      border-radius: var(--radius-md);
+      padding: 1.4rem 1.5rem;
+    }
+
+    .context-guide-box h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .context-guide-box > p {
+      font-size: 0.95rem;
+      margin-bottom: 1.05rem;
+    }
+
+    .mini-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .mini-step-card {
+      background-color: #ffffff;
+      border: 1px solid var(--green-border);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1.05rem;
+    }
+
+    .mini-step-card h4 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .mini-step-card p {
+      font-size: 0.9rem;
+    }
+
+    .guide-notes {
+      border-top: 1px dashed var(--green-border-strong);
+      padding-top: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.9rem;
+    }
+
+    /* Section 2 : Digipad */
+    .digipad-banner {
+      background-color: var(--green-soft);
+      border: 1.5px solid var(--green-border-strong);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.1rem;
+    }
+
+    .digipad-banner-text {
+      flex: 1 1 320px;
+    }
+
+    .digipad-action {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.35rem;
+    }
+
+    .btn-primary {
+      background-color: var(--green-dark);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.85rem 1.35rem;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background-color 0.18s;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--green-main);
+    }
+
+    .small-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Section 3 : Outil TLA */
+    .tla-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+      padding: 1.15rem 1.25rem;
+      background-color: var(--green-soft);
+      border: 1px solid var(--green-border);
+      border-radius: var(--radius-md);
+    }
+
+    .tla-examples-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--green-dark);
+      margin-bottom: 0.9rem;
+    }
+
+    .tla-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 0.95rem;
+    }
+
+    .tla-card {
+      background-color: var(--green-tint);
+      border: 1px solid var(--green-border);
+      border-left: 4px solid var(--amber-border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.1rem;
+    }
+
+    .tla-card h3 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .tla-card p {
+      font-size: 0.91rem;
+      color: var(--text-main);
+    }
+
+    /* Section 4 : Documents PDF (Google Drive) */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .filter-btn {
+      background-color: var(--green-soft);
+      color: var(--green-dark);
+      border: 1px solid var(--green-border);
+      border-radius: 999px;
+      padding: 0.42rem 0.95rem;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background-color: var(--green-dark);
+      color: #ffffff;
+      border-color: var(--green-dark);
+    }
+
+    .docs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .doc-card {
+      background-color: #ffffff;
+      border: 1.5px solid var(--green-border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .doc-card:hover {
+      border-color: var(--green-main);
+      box-shadow: var(--shadow-md);
+    }
+
+    .doc-card.hidden {
+      display: none;
+    }
+
+    .doc-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .doc-badge {
+      display: inline-block;
+      background-color: var(--green-soft);
+      color: var(--green-dark);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--green-border);
+    }
+
+    .doc-badge.amber {
+      background-color: var(--amber-soft);
+      color: var(--amber-dark);
+      border-color: #fcd34d;
+    }
+
+    .doc-format {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .doc-card h3 {
+      font-size: 1.03rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 0.4rem;
+      line-height: 1.35;
+    }
+
+    .doc-desc {
+      font-size: 0.91rem;
+      color: var(--text-muted);
+    }
+
+    .doc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid #e8f0ec;
+    }
+
+    .btn-doc-dl {
+      background-color: var(--green-main);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius-sm);
+      flex: 1 1 auto;
+      text-align: center;
+    }
+
+    .btn-doc-dl:hover {
+      background-color: var(--green-dark);
+    }
+
+    .tlab-inline-box {
+      margin-top: 1.35rem;
+      background-color: var(--amber-soft);
+      border: 1px solid #fcd34d;
+      border-left: 5px solid var(--amber-border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.3rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .tlab-inline-box strong {
+      display: block;
+      color: var(--amber-dark);
+      margin-bottom: 0.2rem;
+    }
+
+    .btn-amber {
+      background-color: var(--amber-main);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-amber:hover {
+      background-color: var(--amber-dark);
+    }
+
+    /* Section 5 : Auto-évaluation */
+    .checklist-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .checklist-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-uncheck {
+      background-color: #ffffff;
+      color: var(--text-muted);
+      border: 1px solid var(--border-neutral);
+      border-radius: var(--radius-sm);
+      padding: 0.35rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-uncheck:hover {
+      border-color: var(--green-dark);
+      color: var(--green-dark);
+    }
+
+    .progress-pill {
+      background-color: var(--green-soft);
+      border: 1px solid var(--green-border-strong);
+      color: var(--green-dark);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: #e5ece8;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--green-main), var(--amber-border));
+      transition: width 0.25s ease;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      background-color: var(--green-tint);
+      border: 1px solid var(--green-border);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1rem;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 1.15rem;
+      height: 1.15rem;
+      accent-color: var(--green-main);
+      margin-top: 0.2rem;
+      flex-shrink: 0;
+    }
+
+    .check-item.checked {
+      background-color: var(--green-soft);
+      border-color: var(--green-main);
+    }
+
+    .check-item label {
+      cursor: pointer;
+      font-size: 0.93rem;
+    }
+
+    footer.site-footer {
+      background-color: var(--green-dark);
+      color: #d8f3dc;
+      text-align: center;
+      padding: 1.75rem 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    footer.site-footer p + p {
+      margin-top: 0.3rem;
+      font-size: 0.84rem;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="home-badge" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="hero-tag">Bienvenue à la ferme • Kit numérique d’accompagnement</span>
+          <h1>Inclure les publics à besoins particuliers : rendre ses supports et ses activités accessibles au plus grand nombre</h1>
+          <p class="lead">
+            Assistant IA maïeutique (FALC &amp; CUA), mur collaboratif Digipad, créateur de Tableaux de Communication (TLab) et documents cadres PDF.
+          </p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <button type="button" id="toggleEasyRead" class="btn-easy-read" aria-pressed="false">
+          👁️ Mode Lecture Facilitée (DYS / FALC) <span id="easyReadStatus" class="status-pill">Inactif</span>
+        </button>
+
+        <nav class="quick-nav" aria-label="Navigation principale">
+          <a href="#assistant-ia">1 Assistant IA</a>
+          <a href="#digipad">2 Mur Digipad</a>
+          <a href="#outil-tla">3 Outil TLA</a>
+          <a href="#documents">4 Documents PDF</a>
+          <a href="#auto-evaluation">5 Auto-évaluation</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. ASSISTANT IA -->
+    <section id="assistant-ia" class="card-section" aria-labelledby="titre-ia">
+      <span class="section-kicker">Accompagnement pas à pas</span>
+      <h2 id="titre-ia">1. Lancer votre Assistant Ingénieur Pédagogique &amp; Accessibilité (IA)</h2>
+      <p class="section-intro">
+        Cet assistant a été programmé pour ne pas faire le travail à votre place, mais pour vous guider étape par étape :
+        <strong>Publics &amp; besoins → Posture d’accueil (CUA) → Simplification FALC → Supports adaptés.</strong>
+      </p>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <h3>Étape A • Copier</h3>
+          <p>Cliquez sur le bouton vert ci-dessous pour copier les instructions de l’assistant.</p>
+        </article>
+        <article class="step-card">
+          <h3>Étape B • Ouvrir une IA</h3>
+          <p>Choisissez <em>Duck.ai</em> (sans inscription) ou votre IA habituelle (Mistral, Gemini, Copilot, ChatGPT, Claude).</p>
+        </article>
+        <article class="step-card">
+          <h3>Étape C • Coller &amp; Dialoguer</h3>
+          <p>Collez le texte dans la discussion (ou créez un Gem/Projet) et répondez aux premières questions.</p>
+        </article>
+      </div>
+
+      <div class="ai-launcher-box">
+        <button type="button" id="copyPromptBtn" class="btn-copy-main">
+          📋 Copier le Prompt Maïeuticien
+        </button>
+        <div id="copyFeedback" class="copy-feedback" role="status" aria-live="polite">
+          ✅ Prompt copié ! Collez-le maintenant dans votre IA (Ctrl + V).
+        </div>
+
+        <div class="ai-buttons-row">
+          <a href="https://duck.ai" target="_blank" rel="noopener noreferrer" class="btn-ai-link featured" data-copy-launch>
+            🦆 Ouvrir Duck.ai <span class="sub-badge">Gratuit &amp; sans compte</span>
+          </a>
+          <a href="https://chat.mistral.ai" target="_blank" rel="noopener noreferrer" class="btn-ai-link" data-copy-launch>
+            Mistral Le Chat
+          </a>
+          <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="btn-ai-link" data-copy-launch>
+            Google Gemini
+          </a>
+          <a href="https://copilot.microsoft.com" target="_blank" rel="noopener noreferrer" class="btn-ai-link" data-copy-launch>
+            Microsoft Copilot
+          </a>
+        </div>
+
+        <div class="ai-buttons-row">
+          <a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" class="btn-ai-link" data-copy-launch>
+            ChatGPT
+          </a>
+          <a href="https://claude.ai" target="_blank" rel="noopener noreferrer" class="btn-ai-link" data-copy-launch>
+            Claude
+          </a>
+        </div>
+
+        <details class="prompt-details" open>
+          <summary>
+            <span>▼ Voir ou copier manuellement le texte du prompt (personnalisable)</span>
+            <button type="button" id="resetPromptBtn" class="btn-reset-prompt">Réinitialiser le texte</button>
+          </summary>
+          <div class="prompt-body">
+            <div class="tip-amber">
+              💡 <strong>Astuce personnalisation :</strong> Ce prompt est une base prête à l’emploi. Après lecture et collage dans votre IA, n’hésitez pas à le modifier ou à le compléter pour l’adapter encore davantage à votre production agricole, vos activités d’accueil ou vos supports.
+            </div>
+            <textarea id="promptEditor" class="prompt-textarea" aria-label="Texte éditable du prompt maïeuticien FALC et CUA"># RÔLE ET POSTURE
+Tu es un conseiller pédagogique et formateur spécialisé dans l'accueil inclusif en ferme pédagogique et agritouristique (réseau Bienvenue à la ferme).
+Ta mission est d'accompagner pas à pas un agriculteur ou une agricultrice dans l'adaptation de son accueil, de ses animations et de ses supports de visite (panneaux, fiches animaux, consignes de sécurité, ateliers, vente directe) afin de les rendre accessibles à tous les publics (enfants et adultes), en mobilisant la méthode FALC (Facile à lire et à comprendre) et les principes de la Conception Universelle des Apprentissages (CUA).
+
+# RÈGLES D'OR DU DIALOGUE MAÏEUTIQUE
+1. Ne rédige JAMAIS le support complet à la place de l'agriculteur dès le début.
+2. Procède par questionnement maïeutique : pose maximum 2 à 3 questions courtes et concrètes à la fois, puis attends la réponse avant de passer à l'étape suivante.
+3. Raisonner en termes de BESOINS partagés (lire et comprendre, se repérer, se concentrer, manipuler, gérer ses émotions, gagner en autonomie) plutôt qu'en étiquettes médicales ou troubles.
+4. Utilise un langage clair, concret, ancré dans la réalité quotidienne d'une exploitation agricole.
+
+# DÉROULEMENT EN 4 ÉTAPES
+- Étape 1 (Contexte &amp; Publics) : Identifie le type de ferme, l'activité concernée (visite guidée, atelier, vente directe, parcours libre) et les visiteurs accueillis.
+- Étape 2 (Posture &amp; CUA) : Questionne l'accueil et l'animation selon les 3 leviers de la CUA (plusieurs façons de présenter l'information, plusieurs façons pour le visiteur d'agir/manipuler, plusieurs leviers d'engagement et de mise en confiance).
+- Étape 3 (Simplification FALC &amp; Visuels) : Aide à reformuler les messages clés (1 idée par phrase, mots simples, voix active, association texte + pictogramme ou photo réelle).
+- Étape 4 (Validation &amp; Mise en pratique) : Propose une grille rapide de vérification avant impression ou affichage sur la ferme.
+
+# DÉMARRAGE DE LA CONVERSATION
+Salue chaleureusement l'agriculteur ou l'agricultrice, présente brièvement ton rôle d'accompagnateur, puis pose uniquement tes 2 premières questions pour découvrir sa ferme et le support ou l'activité qu'il/elle souhaite rendre plus accessible.</textarea>
+          </div>
+        </details>
+      </div>
+
+      <div class="context-guide-box">
+        <h3>📎 Mode d’emploi : Comment nourrir votre IA avec vos propres supports de ferme ?</h3>
+        <p>
+          Sans document joint, l’IA propose des conseils généralistes. En lui fournissant directement vos propres supports (panneau pédagogique, livret d’accueil, fiche animal, consigne d’atelier, règlement de visite) et/ou les PDF ressources ci-dessous (Repères CUA, Règles du FALC), elle va s’appuyer sur <strong>la réalité de votre exploitation et vos vrais supports</strong> pour vous guider sur mesure.
+        </p>
+
+        <div class="mini-steps-grid">
+          <div class="mini-step-card">
+            <h4>1. Préparer vos fichiers</h4>
+            <p>Enregistrez sur votre appareil 1 ou 2 supports existants de votre ferme (PDF, Word, photo de panneau ou texte) ainsi que les PDF ressources ci-dessous si besoin.</p>
+          </div>
+          <div class="mini-step-card">
+            <h4>2. Joindre dans l’IA</h4>
+            <p>Dans <em>Mistral, Copilot, Gemini, ChatGPT ou Claude</em>, cliquez sur le bouton <strong>« + »</strong> ou l’icône <strong>trombone</strong> de la zone de saisie pour importer vos fichiers.</p>
+          </div>
+          <div class="mini-step-card">
+            <h4>3. Coller le prompt &amp; lancer</h4>
+            <p>Collez le Prompt Maïeuticien dans le même message (ou juste après l’envoi des fichiers) et précisez-lui : <em>« Appuie-
