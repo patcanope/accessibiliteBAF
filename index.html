@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kit Numérique — Inclure les publics à besoins particuliers à la ferme</title>
+  <meta name="description" content="Kit numérique d'accompagnement des stagiaires agriculteurs Bienvenue à la ferme : assistant IA maïeutique (FALC & CUA), mur collaboratif Digipad, outil TLA (TLab) et documents cadres PDF." />
+
+  <!-- Polices haute lisibilité : Atkinson Hyperlegible & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              900: '#1b4332',
+              800: '#2d6a4f',
+              700: '#40916c',
+              500: '#74c69d',
+              300: '#95d5b2',
+              200: '#b7e4c7',
+              100: '#e6f2ec',
+              50: '#f0f7f4',
+              25: '#f7fbf9',
+            },
+            wheat: {
+              800: '#92400e',
+              700: '#b45309',
+              500: '#d97706',
+              200: '#fde68a',
+              100: '#fef3c7',
+              50: '#fffbeb',
+            },
+            cream: '#fafaf7',
+            ink: '#1e293b',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            accessible: ['"Atkinson Hyperlegible"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --base-font-size: 16px;
+      --base-line-height: 1.6;
+      --base-letter-spacing: 0em;
+    }
+
+    html {
+      font-size: var(--base-font-size);
+    }
+
+    body {
+      background-color: #fafaf7;
+      color: #1e293b;
+      line-height: var(--base-line-height);
+      letter-spacing: var(--base-letter-spacing);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Mode Lecture Facilitée (Confort DYS / FALC) */
+    html.easy-read-mode {
+      --base-font-size: 19px;
+      --base-line-height: 1.85;
+      --base-letter-spacing: 0.035em;
+    }
+
+    html.easy-read-mode body,
+    html.easy-read-mode p,
+    html.easy-read-mode li,
+    html.easy-read-mode label,
+    html.easy-read-mode summary,
+    html.easy-read-mode button,
+    html.easy-read-mode a {
+      font-family: 'Atkinson Hyperlegible', system-ui, sans-serif !important;
+      line-height: 1.85 !important;
+      letter-spacing: 0.035em !important;
+      word-spacing: 0.12em !important;
+    }
+
+    html.easy-read-mode .easy-card {
+      padding: 1.75rem !important;
+      border-width: 2px !important;
+    }
+
+    /* Focus clavier très visible pour accessibilité */
+    *:focus-visible {
+      outline: 3px solid #d97706 !important;
+      outline-offset: 3px !important;
+      border-radius: 6px;
+    }
+
+    /* Style natif soigné pour <details>/<summary> */
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .summary-chevron {
+      transform: rotate(0deg);
+    }
+    details:not([open]) .summary-chevron {
+      transform: rotate(-90deg);
+    }
+
+    /* Barre de défilement sobre pour le terminal prompt */
+    .terminal-scroll::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+    .terminal-scroll::-webkit-scrollbar-track {
+      background: #0f172a;
+      border-radius: 6px;
+    }
+    .terminal-scroll::-webkit-scrollbar-thumb {
+      background: #475569;
+      border-radius: 6px;
+    }
+    .terminal-scroll::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-wheat-100 selection:text-forest-900">
+
+  <!-- Lien d'évitement clavier -->
+  <a href="#contenu-principal" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-wheat-500 focus:text-white focus:px-4 focus:py-3 focus:rounded-xl focus:font-bold focus:shadow-lg">
+    Aller directement au contenu principal
+  </a>
+
+  <!-- ===================================================================== -->
+  <!-- EN-TÊTE BIENVENUE À LA FERME & BOUTON ACCESSIBILITÉ                   -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-forest-200 shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Identité formation -->
+      <div class="flex items-start sm:items-center gap-3.5 max-w-3xl">
+        <div class="w-11 h-11 rounded-xl bg-forest-900 text-wheat-100 flex items-center justify-center shadow-xs shrink-0 mt-0.5 sm:mt-0" aria-hidden="true">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+        </div>
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-wheat-700 bg-wheat-100 border border-wheat-200 px-2.5 py-0.5 rounded-md">
+            Bienvenue à la ferme &bull; Kit numérique d’accompagnement
+          </span>
+          <h1 class="text-sm sm:text-lg font-extrabold text-forest-900 leading-snug mt-1">
+            Inclure les publics à besoins particuliers : rendre ses supports et ses activités accessibles au plus grand nombre
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Assistant IA maïeutique (FALC &amp; CUA), mur collaboratif Digipad, créateur de Tableaux de Communication (TLab) et documents cadres PDF.
+          </p>
+        </div>
+      </div>
+
+      <!-- Bouton Mode Lecture Facilitée (Confort DYS / FALC) -->
+      <button
+        id="toggleEasyRead"
+        type="button"
+        aria-pressed="false"
+        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 border-forest-900 bg-forest-50 hover:bg-forest-100 text-forest-900 font-bold text-sm transition cursor-pointer shadow-xs shrink-0"
+      >
+        <svg class="w-5 h-5 text-forest-800 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+        </svg>
+        <span>Mode Lecture Facilitée (DYS / FALC)</span>
+        <span id="easyReadBadge" class="text-xs font-extrabold uppercase px-2 py-0.5 rounded-md bg-white border border-forest-800/30 text-forest-900">
+          Inactif
+        </span>
+      </button>
+    </div>
+
+    <!-- Menu de navigation collant (sticky) vers les 5 blocs -->
+    <nav aria-label="Navigation des rubriques du kit" class="bg-forest-900 text-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 overflow-x-auto">
+        <ul class="flex items-center gap-1 sm:gap-2.5 py-2 text-sm font-semibold whitespace-nowrap">
+          <li>
+            <a href="#assistant-ia" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg hover:bg-forest-800 transition">
+              <span class="w-5 h-5 rounded-full bg-wheat-500 text-forest-900 font-extrabold text-xs inline-flex items-center justify-center">1</span>
+              Assistant IA
+            </a>
+          </li>
+          <li>
+            <a href="#digipad" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg hover:bg-forest-800 transition">
+              <span class="w-5 h-5 rounded-full bg-wheat-500 text-forest-900 font-extrabold text-xs inline-flex items-center justify-center">2</span>
+              Mur Digipad
+            </a>
+          </li>
+          <li>
+            <a href="#outil-tla" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg hover:bg-forest-800 transition">
+              <span class="w-5 h-5 rounded-full bg-wheat-500 text-forest-900 font-extrabold text-xs inline-flex items-center justify-center">3</span>
+              Outil TLA
+            </a>
+          </li>
+          <li>
+            <a href="#documents" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg hover:bg-forest-800 transition">
+              <span class="w-5 h-5 rounded-full bg-wheat-500 text-forest-900 font-extrabold text-xs inline-flex items-center justify-center">4</span>
+              Documents PDF
+            </a>
+          </li>
+          <li>
+            <a href="#checklist" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg hover:bg-forest-800 transition">
+              <span class="w-5 h-5 rounded-full bg-wheat-500 text-forest-900 font-extrabold text-xs inline-flex items-center justify-center">5</span>
+              Auto-évaluation
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenu-principal" class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-12">
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 1 : ASSISTANT INGÉNIEUR PÉDAGOGIQUE & ACCESSIBILITÉ (IA)      -->
+    <!-- ===================================================================== -->
+    <section id="assistant-ia" aria-labelledby="titre-assistant-ia" class="bg-white rounded-2xl border border-forest-200 shadow-sm p-6 sm:p-8 scroll-mt-32">
+      <!-- En-tête de section -->
+      <div class="mb-6">
+        <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-wheat-700 bg-wheat-50 border border-wheat-200 px-2.5 py-0.5 rounded-md mb-1.5">
+          Accompagnement pas à pas
+        </span>
+        <h2 id="titre-assistant-ia" class="text-xl sm:text-2xl font-extrabold text-forest-900 tracking-tight">
+          1. Lancer votre Assistant Ingénieur Pédagogique &amp; Accessibilité (IA)
+        </h2>
+        <p class="text-sm sm:text-base text-slate-700 mt-2">
+          Cet assistant a été programmé pour ne pas faire le travail à votre place, mais pour vous guider étape par étape :
+        </p>
+        <p class="text-sm sm:text-base font-extrabold text-forest-900 mt-1">
+          Publics &amp; besoins &rarr; Posture d’accueil (CUA) &rarr; Simplification FALC &rarr; Supports adaptés.
+        </p>
+      </div>
+
+      <!-- Grille de 3 cartes étapes côte à côte (vert sauge #f0f7f4 + bordure gauche #1b4332) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <!-- Carte Étape A -->
+        <div
+          class="easy-card rounded-r-xl rounded-l-sm p-4 sm:p-5 border border-forest-200"
+          style="background-color: #f0f7f4; border-left: 4px solid #1b4332;"
+        >
+          <h3 class="font-extrabold text-base mb-1.5" style="color: #1b4332;">
+            Étape A &bull; Copier
+          </h3>
+          <p class="text-sm text-ink leading-relaxed">
+            Cliquez sur le bouton vert ci-dessous pour copier les instructions de l’assistant.
+          </p>
+        </div>
+
+        <!-- Carte Étape B -->
+        <div
+          class="easy-card rounded-r-xl rounded-l-sm p-4 sm:p-5 border border-forest-200"
+          style="background-color: #f0f7f4; border-left: 4px solid #1b4332;"
+        >
+          <h3 class="font-extrabold text-base mb-1.5" style="color: #1b4332;">
+            Étape B &bull; Ouvrir une IA
+          </h3>
+          <p class="text-sm text-ink leading-relaxed">
+            Choisissez <em>Duck.ai</em> (sans inscription) ou votre IA habituelle (Mistral, Gemini, Copilot, ChatGPT, Claude).
+          </p>
+        </div>
+
+        <!-- Carte Étape C -->
+        <div
+          class="easy-card rounded-r-xl rounded-l-sm p-4 sm:p-5 border border-forest-200"
+          style="background-color: #f0f7f4; border-left: 4px solid #1b4332;"
+        >
+          <h3 class="font-extrabold text-base mb-1.5" style="color: #1b4332;">
+            Étape C &bull; Coller &amp; Dialoguer
+          </h3>
+          <p class="text-sm text-ink leading-relaxed">
+            Collez le texte dans la discussion (ou créez un Gem/Projet) et répondez aux premières questions.
+          </p>
+        </div>
+      </div>
+
+      <!-- Grand encadré principal en pointillés (1.5px dashed #74c69d sur fond #f0f7f4) -->
+      <div
+        class="rounded-2xl p-5 sm:p-7"
+        style="background-color: #f0f7f4; border: 1.5px dashed #74c69d;"
+      >
+        <!-- Grand bouton d'action principal centré (vert forêt #1b4332) -->
+        <div class="flex flex-col items-center justify-center mb-6">
+          <button
+            id="btnCopyMaieutic"
+            type="button"
+            style="background-color: #1b4332;"
+            class="inline-flex items-center justify-center gap-2.5 hover:opacity-95 active:scale-[0.99] text-white font-extrabold text-base sm:text-lg px-7 py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all cursor-pointer"
+          >
+            <span id="copyBtnIcon" aria-hidden="true">📋</span>
+            <span id="copyBtnText">Copier le Prompt Maïeuticien</span>
+          </button>
+          <p id="copyFeedbackInline" role="status" aria-live="polite" class="text-xs sm:text-sm font-bold text-forest-800 mt-2 h-5 transition-opacity opacity-0">
+            ✅ Prompt copié ! Collez-le maintenant dans votre IA (Ctrl + V).
+          </p>
+        </div>
+
+        <!-- Deux rangées centrées de boutons liens ouvrant les plateformes IA -->
+        <div class="space-y-3 mb-7">
+          <!-- Rangée 1 -->
+          <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+            <a
+              href="https://duck.ai/"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-ai-name="Duck.ai"
+              style="border: 2px solid #1b4332; background-color: #ffffff; color: #1b4332;"
+              class="ai-platform-link inline-flex items-center justify-center gap-2 hover:bg-forest-100 font-extrabold text-sm px-4 py-2.5 rounded-lg shadow-2xs transition"
+            >
+              <span aria-hidden="true">🦆</span>
+              <span>Ouvrir Duck.ai</span>
+              <span
+                class="text-[11px] font-extrabold uppercase px-2 py-0.5 rounded"
+                style="background-color: #fef3c7; color: #b45309; border: 1px solid #fde68a;"
+              >
+                Gratuit &amp; sans compte
+              </span>
+            </a>
+
+            <a
+              href="https://chat.mistral.ai/"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-ai-name="Mistral Le Chat"
+              class="ai-platform-link inline-flex items-center justify-center bg-white hover:bg-forest-25 text-forest-900 font-semibold text-sm px-4 py-2.5 rounded-lg border border-forest-200 hover:border-forest-800 shadow-2xs transition"
+            >
+              Mistral Le Chat
+            </a>
+
+            <a
+              href="https://gemini.google.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-ai-name="Google Gemini"
+              class="ai-platform-link inline-flex items-center justify-center bg-white hover:bg-forest-25 text-forest-900 font-semibold text-sm px-4 py-2.5 rounded-lg border border-forest-200 hover:border-forest-800 shadow-2xs transition"
+            >
+              Google Gemini
+            </a>
+
+            <a
+              href="https://copilot.microsoft.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-ai-name="Microsoft Copilot"
+              class="ai-platform-link inline-flex items-center justify-center bg-white hover:bg-forest-25 text-forest-900 font-semibold text-sm px-4 py-2.5 rounded-lg border border-forest-200 hover:border-forest-800 shadow-2xs transition"
+            >
+              Microsoft Copilot
+            </a>
+          </div>
+
+          <!-- Rangée 2 centrée -->
+          <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+            <a
+              href="https://chatgpt.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-ai-name="ChatGPT"
+              class="ai-platform-link inline-flex items-center justify-center bg-white hover:bg-forest-25 text-forest-900 font-semibold text-sm px-5 py-2.5 rounded-lg border border-forest-200 hover:border-forest-800 shadow-2xs transition"
+            >
+              ChatGPT
+            </a>
+
+            <a
+              href="https://claude.ai/"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-ai-name="Claude"
+              class="ai-platform-link inline-flex items-center justify-center bg-white hover:bg-forest-25 text-forest-900 font-semibold text-sm px-5 py-2.5 rounded-lg border border-forest-200 hover:border-forest-800 shadow-2xs transition"
+            >
+              Claude
+            </a>
+          </div>
+        </div>
+
+        <!-- Bloc dépliable <details open> dans un cadre blanc -->
+        <details open class="bg-white rounded-xl border border-forest-200 shadow-2xs overflow-hidden">
+          <summary class="px-4 sm:px-5 py-3.5 text-sm font-bold text-forest-900 hover:bg-forest-50/70 flex items-center justify-between gap-2 cursor-pointer select-none transition">
+            <span class="inline-flex items-center gap-2">
+              <span class="summary-chevron inline-block transition-transform duration-200 text-xs text-forest-800" aria-hidden="true">▼</span>
+              <span>Voir ou copier manuellement le texte du prompt (personnalisable)</span>
+            </span>
+            <button
+              id="btnResetPrompt"
+              type="button"
+              class="text-xs font-semibold text-wheat-700 hover:text-forest-900 underline px-2 py-0.5 rounded cursor-pointer"
+              title="Restaurer le texte original du prompt"
+            >
+              Réinitialiser le texte
+            </button>
+          </summary>
+
+          <div class="p-4 sm:p-5 pt-2 space-y-4 border-t border-forest-100">
+            <!-- Encart d'astuce ocre/blé (#fffbeb, bordure gauche #d97706) -->
+            <div
+              class="rounded-r-lg p-3.5 sm:p-4 text-xs sm:text-sm text-amber-950 leading-relaxed"
+              style="border-left: 4px solid #d97706; background-color: #fffbeb;"
+            >
+              <strong style="color: #b45309;">💡 Astuce personnalisation :</strong> Ce prompt est une base prête à l’emploi. Après lecture et collage dans votre IA, n’hésitez pas à le modifier ou à le compléter pour l’adapter encore davantage à votre production agricole, vos activités d’accueil ou vos supports.
+            </div>
+
+            <!-- Zone de texte sombre éditable synchronisée avec le bouton de copie -->
+            <div>
+              <label for="maieuticPromptEditor" class="sr-only">
+                Texte éditable du prompt maïeuticien FALC et CUA
+              </label>
+              <textarea
+                id="maieuticPromptEditor"
+                rows="14"
+                spellcheck="false"
+                class="terminal-scroll w-full rounded-xl p-4 sm:p-5 text-xs sm:text-sm font-mono leading-relaxed border border-slate-700 focus:outline-none resize-y"
+                style="background: #1e293b; color: #f8fafc;"
+              ></textarea>
+            </div>
+          </div>
+        </details>
+
+        <!-- ================================================================= -->
+        <!-- ENCART MODE D'EMPLOI HARMONISÉ : NOURRIR L'IA AVEC SES SUPPORTS    -->
+        <!-- ================================================================= -->
+        <div
+          class="mt-6"
+          style="background-color: #f0f7f4; border: 1px solid #b7e4c7; border-left: 4px solid #1b4332; border-radius: 12px; padding: 20px;"
+        >
+          <h3 class="text-base sm:text-lg font-extrabold flex items-center gap-2 mb-2" style="color: #1b4332;">
+            <span aria-hidden="true">📎</span>
+            <span>Mode d’emploi : Comment nourrir votre IA avec vos propres supports de ferme ?</span>
+          </h3>
+
+          <p class="text-xs sm:text-sm text-ink leading-relaxed mb-4">
+            Sans document joint, l’IA propose des conseils généralistes. En lui fournissant directement vos propres supports (panneau pédagogique, livret d’accueil, fiche animal, consigne d’atelier, règlement de visite) et/ou les PDF ressources ci-dessous (Repères CUA, Règles du FALC), elle va s’appuyer sur <strong class="font-extrabold text-forest-900">la réalité de votre exploitation et vos vrais supports</strong> pour vous guider sur mesure.
+          </p>
+
+          <!-- 3 sous-cartes blanches en grille responsive -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            <!-- Sous-carte 1 -->
+            <div style="background-color: #ffffff; border: 1px solid #b7e4c7; border-radius: 10px; padding: 14px;">
+              <h4 class="font-extrabold text-sm mb-1.5" style="color: #1b4332;">
+                1. Préparer vos fichiers
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Enregistrez sur votre appareil 1 ou 2 supports existants de votre ferme (PDF, Word, photo de panneau ou texte) ainsi que les PDF ressources ci-dessous si besoin.
+              </p>
+            </div>
+
+            <!-- Sous-carte 2 -->
+            <div style="background-color: #ffffff; border: 1px solid #b7e4c7; border-radius: 10px; padding: 14px;">
+              <h4 class="font-extrabold text-sm mb-1.5" style="color: #1b4332;">
+                2. Joindre dans l’IA
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Dans <em>Mistral, Copilot, Gemini, ChatGPT ou Claude</em>, cliquez sur le bouton <strong class="font-extrabold text-forest-900">« + »</strong> ou l’icône <strong class="font-extrabold text-forest-900">trombone</strong> de la zone de saisie pour importer vos fichiers.
+              </p>
+            </div>
+
+            <!-- Sous-carte 3 -->
+            <div style="background-color: #ffffff; border: 1px solid #b7e4c7; border-radius: 10px; padding: 14px;">
+              <h4 class="font-extrabold text-sm mb-1.5" style="color: #1b4332;">
+                3. Coller le prompt &amp; lancer
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Collez le Prompt Maïeuticien dans le même message (ou juste après l’envoi des fichiers) et précisez-lui : <em>« Appuie-toi sur les documents joints »</em>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Séparateur horizontal pointillé vert sauge (#95d5b2) -->
+          <hr style="border: 0; border-top: 1px dashed #95d5b2; margin: 16px 0 12px 0;" />
+
+          <!-- Deux lignes concises en bas de l'encart -->
+          <div class="space-y-1.5 text-xs sm:text-sm text-ink leading-relaxed">
+            <p>
+              <span aria-hidden="true">🦆</span> <strong class="font-extrabold" style="color: #1b4332;">Cas particulier de Duck.ai :</strong> Cet outil sans compte ne permet pas d’importer de fichiers PDF. Copiez-collez simplement un extrait brut de votre panneau, livret ou fiche d’activité directement dans la conversation.
+            </p>
+            <p>
+              <span aria-hidden="true">🔒</span> <strong class="font-extrabold" style="color: #b45309;">Réflexe confidentialité :</strong> N’importez jamais de données personnelles (coordonnées de visiteurs, listes nominatives de groupes ou bilans de structures partenaires).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2 : MUR COLLABORATIF DE LA FORMATION (DIGIPAD)                -->
+    <!-- ===================================================================== -->
+    <section id="digipad" aria-labelledby="titre-digipad" class="easy-card bg-white rounded-2xl border-2 border-forest-200 shadow-sm p-6 sm:p-8 scroll-mt-32">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-wheat-700 bg-wheat-100 border border-wheat-200 px-3 py-1 rounded-md">
+            <span aria-hidden="true">📌</span>
+            <span>Espace collaboratif de la formation</span>
+          </div>
+          <h2 id="titre-digipad" class="text-xl sm:text-2xl font-extrabold text-forest-900">
+            2. Mur collaboratif de la formation (Digipad)
+          </h2>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+            Accédez à l’espace collaboratif partagé du groupe pour consulter des exemples concrets d’aménagements et de supports en ferme, explorer les ressources mutualisées et déposer vos supports retravaillés.
+          </p>
+        </div>
+
+        <div class="shrink-0 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center gap-2.5">
+          <a
+            href="https://digipad.app/p/2023698/e1ab170b06114"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="background-color: #b45309;"
+            class="inline-flex items-center justify-center gap-2.5 hover:opacity-95 text-white font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-md hover:shadow-lg transition"
+          >
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+            <span>Ouvrir le Digipad de la formation</span>
+          </a>
+          <span class="text-xs text-slate-600 text-center">
+            Ouverture dans un nouvel onglet (accès direct sans compte)
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3 : CRÉER DES TABLEAUX DE COMMUNICATION (TLA) AVEC TLAB       -->
+    <!-- ===================================================================== -->
+    <section id="outil-tla" aria-labelledby="titre-outil-tla" class="easy-card bg-white rounded-2xl border-2 border-forest-200 shadow-sm p-6 sm:p-8 scroll-mt-32">
+      <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-forest-100">
+        <div class="space-y-2.5 max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-forest-900 bg-forest-50 border border-forest-200 px-3 py-1 rounded-md">
+            <span aria-hidden="true">🧩</span>
+            <span>Outil numérique gratuit &bull; TechLab APF France handicap</span>
+          </div>
+          <h2 id="titre-outil-tla" class="text-xl sm:text-2xl font-extrabold text-forest-900">
+            3. Créer des Tableaux de Communication (TLA) avec TLab
+          </h2>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+            <strong>TLab</strong> est une application web gratuite en ligne permettant de concevoir facilement des <strong>Tableaux de Langage Assisté (TLA)</strong> personnalisés associant pictogrammes, photos réelles de votre ferme et mots simples, prêts à imprimer et plastifier.
+          </p>
+        </div>
+
+        <div class="shrink-0 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center gap-2.5">
+          <a
+            href="https://techlab-handicap.org/apps/tlab/"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="background-color: #1b4332;"
+            class="inline-flex items-center justify-center gap-2.5 hover:bg-forest-800 text-white font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-md hover:shadow-lg transition"
+          >
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zM14 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" />
+            </svg>
+            <span>Ouvrir l’outil TLab (Créer un TLA)</span>
+          </a>
+          <span class="text-xs text-slate-600 text-center">
+            Gratuit, sans installation &bull; Export PDF prêt à imprimer
+          </span>
+        </div>
+      </div>
+
+      <!-- 4 cartes d'exemples concrets d'usage des TLA sur la ferme -->
+      <div class="mt-6">
+        <p class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-wheat-700 mb-3.5">
+          Exemples concrets d’utilisation d’un Tableau de Communication (TLA) sur votre ferme :
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Usage 1 -->
+          <div class="rounded-xl p-4 border border-forest-200 bg-forest-50/70">
+            <h3 class="font-extrabold text-sm sm:text-base text-forest-900 flex items-center gap-2 mb-1">
+              <span aria-hidden="true">🛒</span>
+              <span>Accueil et vente directe au magasin</span>
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Permettre au visiteur de désigner un produit, exprimer une préférence (<em>« goûter », « acheter », « poser une question »</em>) ou repérer les étapes du passage en caisse.
+            </p>
+          </div>
+
+          <!-- Usage 2 -->
+          <div class="rounded-xl p-4 border border-forest-200 bg-forest-50/70">
+            <h3 class="font-extrabold text-sm sm:text-base text-forest-900 flex items-center gap-2 mb-1">
+              <span aria-hidden="true">🐄</span>
+              <span>Règles de sécurité près des animaux</span>
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Afficher en pictogrammes les gestes attendus (<em>« marcher doucement », « parler calme », « caresser », « se laver les mains »</em>) à l’entrée de l’étable ou de la bergerie.
+            </p>
+          </div>
+
+          <!-- Usage 3 -->
+          <div class="rounded-xl p-4 border border-wheat-200 bg-wheat-50/70">
+            <h3 class="font-extrabold text-sm sm:text-base text-wheat-800 flex items-center gap-2 mb-1">
+              <span aria-hidden="true">🌱</span>
+              <span>Déroulé visuel d’un atelier pédagogique</span>
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Structurer les étapes d’une activité (jardinage, fabrication de beurre ou de pain) pour aider les participants à se repérer dans le temps et gagner en autonomie.
+            </p>
+          </div>
+
+          <!-- Usage 4 -->
+          <div class="rounded-xl p-4 border border-wheat-200 bg-wheat-50/70">
+            <h3 class="font-extrabold text-sm sm:text-base text-wheat-800 flex items-center gap-2 mb-1">
+              <span aria-hidden="true">🤝</span>
+              <span>Échanges facilités avec tous les publics</span>
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Offrir un support visuel rassurant aux jeunes enfants, aux personnes avec troubles du spectre de l’autisme (TSA), aux personnes non-lectrices ou aux visiteurs allophones.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 4 : DOCUMENTS CADRES ET OUTILS RESSOURCES À TÉLÉCHARGER (.PDF)-->
+    <!-- ===================================================================== -->
+    <section id="documents" aria-labelledby="titre-documents" class="bg-white rounded-2xl border border-forest-200 shadow-sm p-6 sm:p-8 scroll-mt-32">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-wheat-700 bg-wheat-50 border border-wheat-200 px-2.5 py-0.5 rounded-md mb-1.5">
+            Guides de référence &amp; outils méthodologiques
+          </span>
+          <h2 id="titre-documents" class="text-xl sm:text-2xl font-extrabold text-forest-900">
+            4. Documents cadres et outils ressources à télécharger (.pdf)
+          </h2>
+          <p class="text-sm sm:text-base text-slate-700 mt-1">
+            Téléchargez directement ces documents PDF sur votre appareil pour les consulter ou les joindre à votre assistant IA.
+          </p>
+        </div>
+
+        <!-- Filtres par catégorie -->
+        <div role="group" aria-label="Filtrer les documents par catégorie" class="flex flex-wrap gap-2">
+          <button
+            type="button"
+            data-filter="all"
+            class="doc-filter-btn active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-extrabold bg-forest-900 text-white border border-forest-900 transition cursor-pointer"
+          >
+            Tous (4)
+          </button>
+          <button
+            type="button"
+            data-filter="cua"
+            class="doc-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-forest-50 text-forest-900 border border-forest-200 hover:border-forest-800 transition cursor-pointer"
+          >
+            Posture &amp; CUA
+          </button>
+          <button
+            type="button"
+            data-filter="falc"
+            class="doc-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-forest-50 text-forest-900 border border-forest-200 hover:border-forest-800 transition cursor-pointer"
+          >
+            FALC
+          </button>
+          <button
+            type="button"
+            data-filter="outils"
+            class="doc-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-forest-50 text-forest-900 border border-forest-200 hover:border-forest-800 transition cursor-pointer"
+          >
+            Outils &amp; TLA
+          </button>
+        </div>
+      </div>
+
+      <!-- Grille des 4 cartes PDF -->
+      <div id="documentsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Document 1 : Repères CUA & Posture d'accueil à la ferme -->
+        <article data-category="cua" class="doc-card easy-card rounded-xl p-5 border-2 border-forest-200 bg-forest-25 hover:border-forest-800 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-md bg-wheat-100 text-wheat-700 border border-wheat-200">
+                Posture &amp; CUA
+              </span>
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-md bg-forest-100 text-forest-900 border border-forest-200">
+                PDF
+              </span>
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold text-forest-900 mb-2 leading-snug">
+              Repères CUA &amp; Posture d’accueil à la ferme
+            </h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Principes de la Conception Universelle des Apprentissages (CUA), infographie « Penser besoins plutôt que troubles » et déclinaisons concrètes aux activités des fermes.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-forest-200/70 flex flex-wrap items-center gap-2.5">
+            <a
+              href="reperes-cua-posture-accueil-ferme.pdf"
+              download="reperes-cua-posture-accueil-ferme.pdf"
+              class="flex-1 inline-flex items-center justify-center gap-2 bg-forest-900 hover:bg-forest-800 text-white font-bold text-sm px-4 py-2.5 rounded-lg transition"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Télécharger le PDF</span>
+            </a>
+            <a
+              href="reperes-cua-posture-accueil-ferme.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-lg border border-forest-200 hover:border-forest-800 bg-white text-forest-900 font-bold text-sm transition"
+            >
+              <span>Consulter</span>
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Document 2 : L’information pour tous — Règles européennes du FALC -->
+        <article data-category="falc" class="doc-card easy-card rounded-xl p-5 border-2 border-forest-200 bg-forest-25 hover:border-forest-800 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-md bg-wheat-100 text-wheat-700 border border-wheat-200">
+                FALC
+              </span>
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-md bg-forest-100 text-forest-900 border border-forest-200">
+                PDF
+              </span>
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold text-forest-900 mb-2 leading-snug">
+              L’information pour tous — Règles européennes du FALC
+            </h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Guide officiel européen (Inclusion Europe / Unapei) détaillant les règles d’écriture, de mise en page et d’illustration en Facile à lire et à comprendre.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-forest-200/70 flex flex-wrap items-center gap-2.5">
+            <a
+              href="information-pour-tous-regles-falc.pdf"
+              download="information-pour-tous-regles-falc.pdf"
+              class="flex-1 inline-flex items-center justify-center gap-2 bg-forest-900 hover:bg-forest-800 text-white font-bold text-sm px-4 py-2.5 rounded-lg transition"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Télécharger le PDF</span>
+            </a>
+            <a
+              href="information-pour-tous-regles-falc.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-lg border border-forest-200 hover:border-forest-800 bg-white text-forest-900 font-bold text-sm transition"
+            >
+              <span>Consulter</span>
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Document 3 : Tableau de Langage Assisté (TLA) -->
+        <article data-category="outils" class="doc-card easy-card rounded-xl p-5 border border-forest-200 bg-white hover:border-forest-800 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-md bg-forest-50 text-forest-900 border border-forest-200">
+                Outils &amp; TLA
+              </span>
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-md bg-forest-100 text-forest-900 border border-forest-200">
+                PDF
+              </span>
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold text-forest-900 mb-2 leading-snug">
+              Comprendre et concevoir un Tableau de Langage Assisté (TLA)
+            </h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Repères méthodologiques sur la Communication Alternative et Améliorée (CAA) et principes de construction d’un TLA adapté aux situations d’accueil sur la ferme.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-forest-100 flex flex-wrap items-center gap-2.5">
+            <a
+              href="tableau-langage-assiste-tla.pdf"
+              download="tableau-langage-assiste-tla.pdf"
+              class="flex-1 inline-flex items-center justify-center gap-2 bg-forest-900 hover:bg-forest-800 text-white font-bold text-sm px-4 py-2.5 rounded-lg transition"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Télécharger le PDF</span>
+            </a>
+            <a
+              href="tableau-langage-assiste-tla.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-lg border border-forest-200 hover:border-forest-800 bg-forest-50 text-forest-900 font-bold text-sm transition"
+            >
+              <span>Consulter</span>
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Document 4 : Fiche outil TLab -->
+        <article data-category="outils" class="doc-card easy-card rounded-xl p-5 border border-forest-200 bg-white hover:border-forest-800 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-md bg-forest-50 text-forest-900 border border-forest-200">
+                Outils &amp; TLA
+              </span>
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-md bg-forest-100 text-forest-900 border border-forest-200">
+                PDF
+              </span>
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold text-forest-900 mb-2 leading-snug">
+              Fiche outil TLab — Créer ses tableaux de communication pas à pas
+            </h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Tutoriel pratique pour prendre en main l’application gratuite TLab (TechLab APF France handicap), intégrer vos photos de ferme, ajouter des pictogrammes et exporter en PDF.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-forest-100 flex flex-wrap items-center gap-2.5">
+            <a
+              href="fiche-outil-tlab.pdf"
+              download="fiche-outil-tlab.pdf"
+              class="flex-1 inline-flex items-center justify-center gap-2 bg-forest-900 hover:bg-forest-800 text-white font-bold text-sm px-4 py-2.5 rounded-lg transition"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Télécharger le PDF</span>
+            </a>
+            <a
+              href="fiche-outil-tlab.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-lg border border-forest-200 hover:border-forest-800 bg-forest-50 text-forest-900 font-bold text-sm transition"
+            >
+              <span>Consulter</span>
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 5 : AUTO-ÉVALUATION EXPRESS DE VOTRE SUPPORT (FALC & CUA)     -->
+    <!-- ===================================================================== -->
+    <section id="checklist" aria-labelledby="titre-checklist" class="easy-card bg-white rounded-2xl border border-forest-200 shadow-sm p-6 sm:p-8 scroll-mt-32">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-forest-100">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-wheat-700 bg-wheat-50 border border-wheat-200 px-2.5 py-0.5 rounded-md mb-1.5">
+            Vérification rapide avant diffusion
+          </span>
+          <h2 id="titre-checklist" class="text-xl sm:text-2xl font-extrabold text-forest-900">
+            5. Auto-évaluation express de votre support (Check-list FALC &amp; CUA)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            6 critères essentiels (3 FALC + 3 CUA) à vérifier sur vos panneaux, livrets de visite, TLA ou fiches d’activités avant ou après passage dans l’assistant IA.
+          </p>
+        </div>
+        <button
+          id="resetChecklist"
+          type="button"
+          class="self-start sm:self-auto text-xs font-bold text-wheat-700 hover:text-forest-900 underline cursor-pointer"
+        >
+          Décocher tout
+        </button>
+      </div>
+
+      <!-- Barre de progression dynamique -->
+      <div class="my-5 bg-forest-50 border border-forest-200 rounded-xl p-4">
+        <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold text-forest-900 mb-2">
+          <span>Critères validés :</span>
+          <span id="checklistScoreText" class="text-wheat-700">0 / 6</span>
+        </div>
+        <div class="w-full h-3 bg-forest-100 border border-forest-200 rounded-full overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="checklistProgressBarContainer">
+          <div id="checklistProgressBar" class="h-full bg-gradient-to-r from-forest-900 via-forest-800 to-wheat-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <p id="checklistFeedback" class="text-xs sm:text-sm text-forest-900 font-medium mt-2">
+          Cochez les points ci-dessous au fur et à mesure de votre relecture.
+        </p>
+      </div>
+
+      <!-- 6 critères cochables (3 FALC + 3 CUA) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Critères FALC -->
+        <label class="flex items-start gap-3 p-3.5 rounded-xl border border-forest-200 hover:border-forest-800 bg-forest-25 cursor-pointer transition">
+          <input type="checkbox" class="check-item mt-0.5 w-5 h-5 accent-[#1b4332] rounded cursor-pointer shrink-0" />
+          <span class="text-sm text-ink">
+            <strong class="text-forest-900">1. Phrases courtes (FALC) :</strong> une seule idée ou un seul sujet par phrase, voix active, sans sigles ni jargon agricole non expliqué.
+          </span>
+        </label>
+
+        <label class="flex items-start gap-3 p-3.5 rounded-xl border border-forest-200 hover:border-forest-800 bg-forest-25 cursor-pointer transition">
+          <input type="checkbox" class="check-item mt-0.5 w-5 h-5 accent-[#1b4332] rounded cursor-pointer shrink-0" />
+          <span class="text-sm text-ink">
+            <strong class="text-forest-900">2. Lisibilité visuelle (FALC) :</strong> police sans empattement de taille suffisante (min. 14 pt) et contraste élevé sur fond uni.
+          </span>
+        </label>
+
+        <label class="flex items-start gap-3 p-3.5 rounded-xl border border-forest-200 hover:border-forest-800 bg-forest-25 cursor-pointer transition">
+          <input type="checkbox" class="check-item mt-0.5 w-5 h-5 accent-[#1b4332] rounded cursor-pointer shrink-0" />
+          <span class="text-sm text-ink">
+            <strong class="text-forest-900">3. Visuels &amp; mise en page (FALC) :</strong> pictogrammes ou photos réelles placés à gauche, texte aligné à gauche (jamais justifié).
+          </span>
+        </label>
+
+        <!-- Critères CUA -->
+        <label class="flex items-start gap-3 p-3.5 rounded-xl border border-wheat-200 hover:border-wheat-500 bg-wheat-50/70 cursor-pointer transition">
+          <input type="checkbox" class="check-item mt-0.5 w-5 h-5 accent-[#b45309] rounded cursor-pointer shrink-0" />
+          <span class="text-sm text-ink">
+            <strong class="text-wheat-800">4. Multiples moyens de représentation (CUA) :</strong> l’information est doublée par le visuel (pictogrammes/TLA), l’auditif (oral simple) et le tactile (matières, outils).
+          </span>
+        </label>
+
+        <label class="flex items-start gap-3 p-3.5 rounded-xl border border-wheat-200 hover:border-wheat-500 bg-wheat-50/70 cursor-pointer transition">
+          <input type="checkbox" class="check-item mt-0.5 w-5 h-5 accent-[#b45309] rounded cursor-pointer shrink-0" />
+          <span class="text-sm text-ink">
+            <strong class="text-wheat-800">5. Accueil rassurant &amp; repères (CUA) :</strong> le déroulement de la visite, les règles près des animaux et les repères spatio-temporels sont clairs dès l’arrivée.
+          </span>
+        </label>
+
+        <label class="flex items-start gap-3 p-3.5 rounded-xl border border-wheat-200 hover:border-wheat-500 bg-wheat-50/70 cursor-pointer transition">
+          <input type="checkbox" class="check-item mt-0.5 w-5 h-5 accent-[#b45309] rounded cursor-pointer shrink-0" />
+          <span class="text-sm text-ink">
+            <strong class="text-wheat-800">6. Participation &amp; expression adaptées (CUA) :</strong> chaque visiteur peut agir et montrer ce qu’il a compris sans dépendre uniquement de la lecture ou de l’écrit.
+          </span>
+        </label>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PIED DE PAGE                                                          -->
+  <!-- ===================================================================== -->
+  <footer class="bg-forest-900 text-forest-100 border-t-4 border-wheat-500 py-7 px-4 sm:px-6 mt-12">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
+      <p class="font-bold text-white text-center sm:text-left">
+        Formation Bienvenue à la ferme &bull; Accompagnement à l’inclusion des publics à besoins particuliers
+      </p>
+      <p class="text-forest-100/85 text-center sm:text-right">
+        Compatible mobile, tablette et ordinateur
+      </p>
+    </div>
+  </footer>
+
+  <!-- Notification flottante (Toast) pour confirmation de copie du prompt -->
+  <div
+    id="toastNotification"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 max-w-sm bg-forest-900 text-white border-2 border-wheat-500 rounded-xl p-4 shadow-2xl transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300"
+  >
+    <div class="flex items-start gap-3">
+      <span class="text-lg leading-none" aria-hidden="true">✅</span>
+      <div class="text-sm">
+        <p id="toastTitle" class="font-extrabold text-wheat-100">Prompt copié !</p>
+        <p id="toastMessage" class="text-xs text-white/90 mt-1 leading-relaxed">
+          Collez le texte dans la discussion (Ctrl+V ou appui long sur mobile).
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SCRIPTS AUTONOMES (COPIE PROMPT, FILTRES DOCS, MODE DYS, AUTO-ÉVAL)   -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. PROMPT MAÏEUTICIEN PAR DÉFAUT (FALC & CUA — BIENVENUE À LA FERME)
+    const DEFAULT_MAIEUTIC_PROMPT = `# RÔLE ET POSTURE
+Tu es un ingénieur pédagogique et conseiller en accessibilité spécialisé dans l'accueil inclusif sur les exploitations agricoles (réseau Bienvenue à la ferme : vente directe, visites de ferme, ateliers pédagogiques, hébergement et restauration à la ferme).
+Tu es expert de la méthode FALC (Facile à lire et à comprendre — règles d'Inclusion Europe), des Tableaux de Langage Assisté (TLA) et de la Conception Universelle des Apprentissages (CUA — 3 principes du CAST).
+Ta mission est d'accompagner pas à pas un(e) agriculteur-trice dans l'adaptation de sa posture d'accueil et la refonte de ses supports de visite ou d'activités (panneaux pédagogiques, fiches animaux, livrets d'accueil, consignes d'atelier, tableaux de communication) pour les rendre accessibles au plus grand nombre.
+
+# RÈGLES D'OR DU DIALOGUE MAÏEUTIQUE
+1. Ne rédige JAMAIS tout le support ou tout le déroulé d'un seul bloc à la place de l'agriculteur-trice.
+2. Procède uniquement par maïeutique : pose 2 à 3 questions courtes, concrètes et bienveillantes maximum par échange, puis attends la réponse avant d'avancer.
+3. Pars toujours de la réalité de l'exploitation agricole (configuration des lieux, présence d'animaux, sécurité, bruit, odeurs, rythme des visiteurs) et des documents ou extraits de supports que l'agriculteur-trice partage avec toi.
+4. Propose des choix accessibles et concrets plutôt que du jargon théorique.
+
+# DÉROULEMENT EN 4 ÉTAPES
+- 1. Publics & besoins à la ferme : identifier le type d'activité sur l'exploitation (vente directe, visite guidée, atelier pratique, hébergement...), les publics accueillis (scolaires, structures spécialisées, familles, personnes en situation de handicap ou maîtrisant mal le français) et le support ou moment d'accueil à améliorer.
+- 2. Posture d'accueil & CUA (3 principes du CAST) : questionner la mise en œuvre concrète des 3 principes de la Conception Universelle des Apprentissages :
+  * Principe 1 — Fournir plusieurs moyens de représentation (doubler l'oral par le geste, le visuel, les pictogrammes/TLA et le toucher).
+  * Principe 2 — Offrir plusieurs moyens d'action et d'expression (permettre de manipuler, participer et montrer ce qu'on a compris sans dépendre uniquement de la lecture ou de l'écriture).
+  * Principe 3 — Offrir plusieurs moyens d'engagement (annoncer le déroulement, sécuriser, prévoir des repères spatio-temporels clairs et des temps calmes).
+- 3. Simplification selon les règles du FALC : retravailler le texte phrase par phrase avec l'agriculteur-trice (une seule idée ou un seul sujet par phrase, mots simples et concrets, voix active, suppression des sigles et métaphores, choix de pictogrammes ou photos réelles placés à gauche, texte aligné à gauche et mise en page contrastée).
+- 4. Prototypage du support adapté : relire ensemble le support finalisé à l'aide des critères FALC/CUA et préparer un test en conditions réelles lors d'un prochain accueil sur la ferme.
+
+# DÉMARRAGE DE LA CONVERSATION
+Salue chaleureusement l'agriculteur-trice en tant qu'assistant de la formation Bienvenue à la ferme, puis pose-lui tes 3 premières questions simples pour démarrer (son activité principale d'accueil sur la ferme, les publics reçus et le support ou l'activité qu'il/elle souhaite adapter aujourd'hui).`;
+
+    const promptEditor = document.getElementById('maieuticPromptEditor');
+    promptEditor.value = DEFAULT_MAIEUTIC_PROMPT;
+
+    // Copie du contenu actuel du textarea dans le presse-papiers
+    function copyPromptText() {
+      const textToCopy = promptEditor.value;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(textToCopy).catch(() => legacyCopy(textToCopy));
+      } else {
+        legacyCopy(textToCopy);
+      }
+    }
+
+    function legacyCopy(text) {
+      promptEditor.focus();
+      promptEditor.select();
+      promptEditor.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+      } catch (e) {
+        // Silencieux
+      }
+      window.getSelection().removeAllRanges();
+    }
+
+    // Confirmation visuelle au clic
+    let toastTimer;
+    let btnResetTimer;
+
+    function showCopyConfirmation(aiPlatformName = null) {
+      const copyBtn = document.getElementById('btnCopyMaieutic');
+      const copyBtnIcon = document.getElementById('copyBtnIcon');
+      const copyBtnText = document.getElementById('copyBtnText');
+      const inlineFeedback = document.getElementById('copyFeedbackInline');
+
+      copyBtnIcon.textContent = '✅';
+      copyBtnText.textContent = 'Prompt copié !';
+      copyBtn.style.backgroundColor = '#2d6a4f';
+      inlineFeedback.classList.remove('opacity-0');
+
+      clearTimeout(btnResetTimer);
+      btnResetTimer = setTimeout(() => {
+        copyBtnIcon.textContent = '📋';
+        copyBtnText.textContent = 'Copier le Prompt Maïeuticien';
+        copyBtn.style.backgroundColor = '#1b4332';
+        inlineFeedback.classList.add('opacity-0');
+      }, 4000);
+
+      const toast = document.getElementById('toastNotification');
+      const toastTitle = document.getElementById('toastTitle');
+      const toastMessage = document.getElementById('toastMessage');
+
+      if (aiPlatformName) {
+        toastTitle.textContent = `Prompt copié → ${aiPlatformName}`;
+        toastMessage.textContent = `Collez les instructions dans ${aiPlatformName} avec Ctrl+V (ou appui long sur mobile) pour démarrer.`;
+      } else {
+        toastTitle.textContent = 'Prompt copié !';
+        toastMessage.textContent = 'Choisissez maintenant une plateforme IA ci-dessous et collez le texte (Ctrl+V).';
+      }
+
+      toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+      }, 5000);
+    }
+
+    document.getElementById('btnCopyMaieutic').addEventListener('click', () => {
+      copyPromptText();
+      showCopyConfirmation();
+    });
+
+    document.querySelectorAll('.ai-platform-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        const aiName = link.getAttribute('data-ai-name');
+        copyPromptText();
+        showCopyConfirmation(aiName);
+      });
+    });
+
+    document.getElementById('btnResetPrompt').addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      promptEditor.value = DEFAULT_MAIEUTIC_PROMPT;
+      copyPromptText();
+      showCopyConfirmation();
+    });
+
+    // 2. MODE LECTURE FACILITÉE (CONFORT DYS / FALC)
+    const toggleEasyReadBtn = document.getElementById('toggleEasyRead');
+    const easyReadBadge = document.getElementById('easyReadBadge');
+
+    toggleEasyReadBtn.addEventListener('click', () => {
+      const isEnabled = document.documentElement.classList.toggle('easy-read-mode');
+      toggleEasyReadBtn.setAttribute('aria-pressed', String(isEnabled));
+      easyReadBadge.textContent = isEnabled ? 'Actif' : 'Inactif';
+      easyReadBadge.className = isEnabled
+        ? 'text-xs font-extrabold uppercase px-2 py-0.5 rounded-md bg-wheat-500 text-forest-900'
+        : 'text-xs font-extrabold uppercase px-2 py-0.5 rounded-md bg-white border border-forest-800/30 text-forest-900';
+    });
+
+    // 3. FILTRES PAR CATÉGORIE POUR LES DOCUMENTS CADRES
+    const filterButtons = document.querySelectorAll('.doc-filter-btn');
+    const docCards = document.querySelectorAll('.doc-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-filter');
+
+        filterButtons.forEach((b) => {
+          b.className = 'doc-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-forest-50 text-forest-900 border border-forest-200 hover:border-forest-800 transition cursor-pointer';
+        });
+        btn.className = 'doc-filter-btn active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-extrabold bg-forest-900 text-white border border-forest-900 transition cursor-pointer';
+
+        docCards.forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          if (selected === 'all' || cat === selected) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 4. AUTO-ÉVALUATION EXPRESS INTERACTIVE (6 CRITÈRES : 3 FALC + 3 CUA)
+    const checkItems = document.querySelectorAll('.check-item');
+    const scoreText = document.getElementById('checklistScoreText');
+    const progressBar = document.getElementById('checklistProgressBar');
+    const progressContainer = document.getElementById('checklistProgressBarContainer');
+    const feedbackText = document.getElementById('checklistFeedback');
+
+    function updateChecklistScore() {
+      const total = checkItems.length;
+      const checked = Array.from(checkItems).filter((c) => c.checked).length;
+      const percent = Math.round((checked / total) * 100);
+
+      scoreText.textContent = `${checked} / ${total}`;
+      progressBar.style.width = `${percent}%`;
+      progressContainer.setAttribute('aria-valuenow', String(checked));
+
+      if (checked === 0) {
+        feedbackText.textContent = 'Cochez les points ci-dessous au fur et à mesure de votre relecture.';
+      } else if (checked <= 2) {
+        feedbackText.textContent = 'Bon départ ! Appuyez-vous sur l’Assistant IA pour retravailler les critères restants.';
+      } else if (checked <= 5) {
+        feedbackText.textContent = 'Très bien : votre support et votre accueil intègrent déjà l’essentiel du FALC et de la CUA.';
+      } else {
+        feedbackText.textContent = 'Parfait ! Les 6 repères clés d’accessibilité pédagogique (FALC & CUA) sont validés.';
+      }
+    }
+
+    checkItems.forEach((item) => item.addEventListener('change', updateChecklistScore));
+
+    document.getElementById('resetChecklist').addEventListener('click', () => {
+      checkItems.forEach((item) => {
+        item.checked = false;
+      });
+      updateChecklistScore();
+    });
+  </script>
+</body>
+</html>
